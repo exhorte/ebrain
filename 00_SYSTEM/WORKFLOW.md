@@ -12,7 +12,7 @@ updated: 2026-09-26
 Capture → Inbox → Classer → Distiller → Connecter → Dashboard → Revue → Archive
 ```
 
-## 1. Capture — tout va dans `70_INBOX/`
+## 1. Capture — tout va dans `50_INBOX/`
 
 Idée, message, article, vidéo, pensée, document, capture d'écran. Aucun classement à ce stade (Règle 01).
 
@@ -34,12 +34,12 @@ Est-ce actionnable ?
 │   ├── Oui → PROJET        → 20_PROJECTS/ (ou une tâche dans TASKS.md d'un projet)
 │   └── Non → AREA           → 10_PERSONAL/11_JOURNAL/ ou 30_INCOME_SOURCE/<ENTREPRISE>/
 └── Non → est-ce une information à garder ?
-    ├── Ressource brute (livre, vidéo, repo) → 60_RESOURCES/<FORMAT>/
-    ├── Idée / compréhension à moi          → 40_KNOWLEDGE/ (concept, evergreen)
+    ├── Ressource brute (livre, vidéo, repo) → 40_RESOURCES/<FORMAT>/
+    ├── Idée / compréhension à moi          → 40_RESOURCES/KNOWLEDGE/ (concept, evergreen — zone 40_KNOWLEDGE/ séparée jamais créée, voir HANDOFF)
     ├── Pensée personnelle                  → 10_PERSONAL/11_JOURNAL/04_RESOURCES/NOTES/
     ├── Business                            → 30_INCOME_SOURCE/
-    ├── Trading                             → 50_TRADING/
-    └── Plus utile                          → 80_ARCHIVE/
+    ├── Trading                             → 30_INCOME_SOURCE/TRADING/
+    └── Plus utile                          → 60_ARCHIVE/
 ```
 
 Le dashboard web propose ce classement en un clic (page **Inbox → Classer**) : il déplace la note et met à jour `type`/`status`.

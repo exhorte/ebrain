@@ -14,12 +14,14 @@ L'objectif (inspiré de Johnny.Decimal) : **limiter les choix** et créer une **
 
 | Niveau | Format | Exemples |
 |---|---|---|
-| Zone (area) | `N0_NOM` — dizaine + MAJUSCULES | `10_PERSONAL/11_JOURNAL`, `50_TRADING` |
+| Zone (area) | `N0_NOM` — dizaine + MAJUSCULES | `10_PERSONAL/11_JOURNAL`, `30_INCOME_SOURCE/TRADING` |
 | Catégorie | `NN_NOM` — même dizaine que la zone | `12_JOB`, `54_JOURNAL` |
 | Dossier structurel | `MAJUSCULES-KEBAB` | `ACTIVE`, `AI-STAFF`, `BUSINESS-IDEAS` |
 | Collection | `Capitalisé` | `Daily`, `Weekly`, `Trades`, `Journal` |
 
-Les zones `00`, `01`, `10`…`90` sont **fixes**. On n'ajoute pas de zone sans amender la [[SYSTEM-CONSTITUTION]].
+Les zones `00`, `01`, `10`…`60` sont **fixes** (numérotation réelle au 2026-12-20 : `00_SYSTEM`, `01_DASHBOARD`, `10_PERSONAL`, `20_PROJECTS`, `30_INCOME_SOURCE`, `40_RESOURCES`, `50_INBOX`, `60_ARCHIVE`). On n'ajoute pas de zone sans amender la [[SYSTEM-CONSTITUTION]].
+
+> ⚠️ `50_TRADING` (zone racine) a été déplacé par Exhorte sous `30_INCOME_SOURCE/TRADING/` (sa numérotation interne 51-58 est inchangée) ; `60_RESOURCES`, `70_INBOX`, `80_ARCHIVE` sont devenus `40_RESOURCES`, `50_INBOX`, `60_ARCHIVE`. Voir `00_SYSTEM/HANDOFF.md` § « Audit complet du vault » (2026-12-20) pour l'historique de ces renumérotations et les écarts non résolus.
 
 ### Statut des projets par dossier (`20_PROJECTS/`)
 
@@ -30,6 +32,8 @@ Les zones `00`, `01`, `10`…`90` sont **fixes**. On n'ajoute pas de zone sans a
 | `EXPERIMENTS/` | POCs et expériences à durée courte |
 | `IDEAS/` | Idées de projets non engagées (pas encore d'outcome) |
 | `ARCHIVED/` | Terminés ou abandonnés (on ne supprime pas) |
+
+> ⚠️ **Table de référence, pas l'état réel.** Au 2026-12-20, `20_PROJECTS/` ne contient que `ARCHIVED/`, `IDEAS/` et `PROJECTv1/` — aucun dossier `ACTIVE/`, `PERSONAL/`, `TECH/`, `AI/` ni `EXPERIMENTS/` n'existe. `PROJECTv1` ne suit aucun des deux modèles ci-dessus. Non corrigé faute de décision d'Exhorte sur le modèle à adopter (voir question ouverte dans `50_INBOX/To-Process/`).
 
 La propriété `status` reste la vérité ; le dossier doit être cohérent avec elle (le Librarian le vérifie).
 
@@ -67,7 +71,7 @@ Chaque note périodique pointe vers son horizon supérieur via `parent`.
 
 ## 4. Identifiants Johnny.Decimal (documents)
 
-Pour `10_PERSONAL/11_JOURNAL/15_DOCUMENTS/` *(dossier prévu mais pas encore créé, voir note du 2026-12-20)*, chaque document reçoit un ID `15.xx` :
+Pour `10_PERSONAL/15_PORTFOLIO/` *(sous-dossier Documents prévu mais pas encore créé sous ce chemin, voir note du 2026-12-20 ; le dossier `10_PERSONAL/15_PORTFOLIO/` existe mais son usage réel n'est pas encore documenté)*, chaque document reçoit un ID `15.xx` :
 
 ```text
 15.01 Passeport

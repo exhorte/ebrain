@@ -7,10 +7,10 @@ runtime: claude-code
 model: claude-opus-5-5
 scope:
   - 40_KNOWLEDGE
-  - 60_RESOURCES
+  - 40_RESOURCES
 writes:
   - 40_KNOWLEDGE/46_RESEARCH
-  - 60_RESOURCES
+  - 40_RESOURCES
 schedule: manual
 created: 2026-09-26
 updated: 2026-09-26
@@ -25,7 +25,7 @@ tags:
 
 ## Règles
 - Chaque affirmation factuelle a une source.
-- Créer une fiche `resource` pour chaque source importante (`60_RESOURCES/`).
+- Créer une fiche `resource` pour chaque source importante (`40_RESOURCES/`).
 - Proposer 1 à 3 notes `concept` en `status: seed` quand un concept manque.
 
 ## Exemple de sortie existante

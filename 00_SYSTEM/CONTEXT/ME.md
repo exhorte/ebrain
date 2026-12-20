@@ -32,11 +32,12 @@ Exhorte — software engineer et AI engineer, entrepreneur, étudiant et trader.
 - Trading (XAUUSD, BTCUSD, forex)
 
 ## What I am building
-- [[20_PROJECTS/ACTIVE/Exhorte-Personal-OS/PROJECT|Exhorte Personal OS]] — ce système
-- [[20_PROJECTS/ACTIVE/Fluent/PROJECT|Fluent]]
-- [[20_PROJECTS/ACTIVE/Personal-AI-Assistant/PROJECT|Personal AI Assistant]]
-- [[20_PROJECTS/ACTIVE/AI-Tech-Watch/PROJECT|AI Tech Watch]]
-- [[20_PROJECTS/ACTIVE/Gesture-PC-Control/PROJECT|Gesture PC Control]]
+> ⚠️ Liste non à jour (voir audit du 2026-12-20 dans `00_SYSTEM/HANDOFF.md`) : ces projets sont désormais dans `20_PROJECTS/ARCHIVED/`, et `20_PROJECTS/PROJECTv1/` (projet de code non archivé) n'y figure pas encore. À reconstruire avec Exhorte.
+- ~~[[20_PROJECTS/ACTIVE/Exhorte-Personal-OS/PROJECT|Exhorte Personal OS]]~~ — ce système, archivé sous ce nom
+- ~~[[20_PROJECTS/ACTIVE/Fluent/PROJECT|Fluent]]~~ — archivé
+- ~~[[20_PROJECTS/ACTIVE/Personal-AI-Assistant/PROJECT|Personal AI Assistant]]~~ — archivé
+- ~~[[20_PROJECTS/ACTIVE/AI-Tech-Watch/PROJECT|AI Tech Watch]]~~ — archivé
+- ~~[[20_PROJECTS/ACTIVE/Gesture-PC-Control/PROJECT|Gesture PC Control]]~~ — archivé
 - Entreprise : [[30_INCOME_SOURCE/EXPONENTVALUE/BUSINESS|ExponentValue]]
 
 ## My current goals
@@ -61,7 +62,7 @@ IA et agents, software engineering, finance et marchés, entrepreneuriat. *(à c
 
 ## My workflows
 - Planification : 6 mois → 3 mois → mois → 3 semaines → semaine → jour ([[WORKFLOW]]).
-- Capture dans `70_INBOX/`, traitement le soir, revue le dimanche.
+- Capture dans `50_INBOX/` *(anciennement `70_INBOX/`)*, traitement le soir, revue le dimanche.
 - Code dans GitHub, contexte et décisions dans le vault.
 
 ## How I like AI to work with me *(proposition — à ajuster)*

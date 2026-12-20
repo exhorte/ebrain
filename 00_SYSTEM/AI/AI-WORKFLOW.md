@@ -28,7 +28,7 @@ START ──► WORK ──► END
 ### END (3 min)
 1. Mettre à jour `HANDOFF.md` : état actuel, fait, reste, bloqueurs, prochaines actions.
 2. Créer la note de session (`90_TEMPLATES/Session.md`).
-3. Déposer dans `70_INBOX/To-Process/` tout ce qui demande une décision humaine.
+3. Déposer dans `50_INBOX/To-Process/` tout ce qui demande une décision humaine.
 
 ## Handoff entre agents
 

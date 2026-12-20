@@ -9,8 +9,8 @@ scope:
   - 20_PROJECTS
   - 00_SYSTEM/CONTEXT
 writes:
-  - 20_PROJECTS/ACTIVE
-  - 70_INBOX/To-Process
+  - 20_PROJECTS
+  - 50_INBOX/To-Process
 schedule: manual
 created: 2026-09-26
 updated: 2026-09-26
@@ -28,4 +28,4 @@ Pour chaque projet actif : vérifier que `PROJECT.md` a un outcome, que `TASKS.m
 - Ne change jamais `status`, `outcome` ou `priority` : il les **propose** dans l'inbox.
 
 ## Sortie
-Mise à jour des `HANDOFF.md` + note `70_INBOX/To-Process/YYYY-MM-DD Point projets.md`.
+Mise à jour des `HANDOFF.md` + note `50_INBOX/To-Process/YYYY-MM-DD Point projets.md`.

@@ -15,7 +15,7 @@ scope:
   - 10_PERSONAL/11_JOURNAL/16_ROUTINES
 writes:
   - 10_PERSONAL/11_JOURNAL/01_PLANNING/Daily
-  - 70_INBOX/To-Process
+  - 50_INBOX/To-Process
 schedule: daily 07:00
 created: 2026-09-26
 updated: 2026-09-26

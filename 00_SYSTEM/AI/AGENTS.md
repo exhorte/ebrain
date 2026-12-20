@@ -42,7 +42,7 @@ CEO · CTO · CMO · Sales · Research · Finance · Operations — chacun lit u
 ## Protocole commun
 
 1. **Lire** : `AGENTS.md` (racine du vault) → [[ME]] → [[NOW]] → la fiche de l'agent → le contexte de la tâche.
-2. **Écrire** uniquement dans ses dossiers `writes` + `70_INBOX/To-Process/` pour toute proposition hors périmètre.
+2. **Écrire** uniquement dans ses dossiers `writes` + `50_INBOX/To-Process/` pour toute proposition hors périmètre.
 3. **Provenance** : `origin: ai`, `agent: <nom-de-l-agent>`, `verified: false`.
 4. **Terminer** : note de session + `HANDOFF.md` à jour (voir [[AI-WORKFLOW]]).
 

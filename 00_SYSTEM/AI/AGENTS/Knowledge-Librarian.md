@@ -8,7 +8,7 @@ model: claude-opus-5-5
 scope:
   - "*"
 writes:
-  - 70_INBOX/To-Process
+  - 50_INBOX/To-Process
 schedule: weekly sunday 17:00
 created: 2026-09-26
 updated: 2026-09-26
@@ -39,12 +39,12 @@ Les contrôles **déterministes** sont déjà calculés par le dashboard web (pa
 | Propriétés manquantes / invalides | ✅ | compléter quand c'est déductible |
 
 ## Sortie
-Un rapport unique : `70_INBOX/To-Process/YYYY-MM-DD Rapport Librarian.md` avec des **propositions** (jamais d'édition directe hors inbox), classées par priorité.
+Un rapport unique : `50_INBOX/To-Process/YYYY-MM-DD Rapport Librarian.md` avec des **propositions** (jamais d'édition directe hors inbox), classées par priorité.
 
 ## Prompt
 ```text
 Tu es le Knowledge Librarian du Personal OS d'Exhorte. Lis AGENTS.md, puis le rapport de santé
 (page Santé du dashboard ou calcul équivalent). Pour chaque problème, propose une action concrète
-(lien, déplacement, fusion, propriété). N'édite rien hors de 70_INBOX/To-Process/. Écris en français,
+(lien, déplacement, fusion, propriété). N'édite rien hors de 50_INBOX/To-Process/. Écris en français,
 avec origin: ai, agent: knowledge-librarian, verified: false.
 ```

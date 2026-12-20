@@ -64,7 +64,7 @@ Les Bases Obsidian (`01_DASHBOARD/BASES/`) et le dashboard web lisent **exacteme
 | Connaissance | `model` | `44_MODELS/` | `Concept.md` |
 | Connaissance | `research` | `46_RESEARCH/`, `55_RESEARCH/` | `Research.md` |
 | Connaissance | `literature` | `47_LITERATURE/` | `Literature.md` |
-| Connaissance | `resource` | `60_RESOURCES/<FORMAT>/` | `Resource.md`, `Book.md`, `Video.md` |
+| Connaissance | `resource` | `40_RESOURCES/<FORMAT>/` | `Resource.md`, `Book.md`, `Video.md` |
 | Marchés | `market` | `51_MARKETS/<SYMBOLE>/` | `Market.md` |
 | Marchés | `strategy` | `53_STRATEGIES/` | `Strategy.md` |
 | Marchés | `trade` | `54_JOURNAL/Trades/YYYY/` | `Trade.md` |
@@ -73,7 +73,7 @@ Les Bases Obsidian (`01_DASHBOARD/BASES/`) et le dashboard web lisent **exacteme
 | IA | `skill` `prompt` `workflow` | `00_SYSTEM/AI/…` | — |
 | IA | `context` | `00_SYSTEM/CONTEXT/` (`ME.md`, `NOW.md`) | — |
 | Système | `system` `dashboard` | `00_SYSTEM/`, `01_DASHBOARD/` | — |
-| Système | `inbox` | `70_INBOX/` | `Inbox.md` |
+| Système | `inbox` | `50_INBOX/` | `Inbox.md` |
 
 ## 3. Cycles de vie (`status`)
 

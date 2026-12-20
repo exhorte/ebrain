@@ -103,11 +103,12 @@ node_modules/
 30_INCOME_SOURCE/EXPONENTVALUE/PROJECTS/PROJECTv1/tests/
 
 # Livres, archives et gros fichiers (droits d'auteur, limite GitHub de 100 Mo par fichier)
-60_RESOURCES/LIBRARY/**/*.pdf
-60_RESOURCES/LIBRARY/**/*.epub
-60_RESOURCES/LIBRARY/**/*.docx
-60_RESOURCES/COURSES/**/*.pdf
-80_ARCHIVE/**/*.zip
+# Chemins mis à jour le 2026-12-20 : 60_RESOURCES -> 40_RESOURCES, 80_ARCHIVE -> 60_ARCHIVE (réorganisation manuelle d'Exhorte)
+40_RESOURCES/LIBRARY/**/*.pdf
+40_RESOURCES/LIBRARY/**/*.epub
+40_RESOURCES/LIBRARY/**/*.docx
+40_RESOURCES/COURSES/**/*.pdf
+60_ARCHIVE/**/*.zip
 20_PROJECTS/ARCHIVED/ISI.zip
 
 # Documents personnels importés (CV avec coordonnées)

@@ -10,7 +10,7 @@ scope:
   - 00_SYSTEM/CONTEXT
 writes:
   - 30_INCOME_SOURCE/EXPONENTVALUE/RESEARCH
-  - 70_INBOX/To-Process
+  - 50_INBOX/To-Process
 schedule: monthly
 created: 2026-09-26
 updated: 2026-09-26

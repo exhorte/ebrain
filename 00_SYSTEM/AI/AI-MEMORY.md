@@ -35,8 +35,8 @@ Le vault est la mémoire persistante de tous les agents. Elle est organisée en 
 | Fin de session de travail | `SESSIONS/YYYY-MM-DD Agent - Sujet.md` + mise à jour `HANDOFF.md` |
 | Décision prise | `DECISIONS/` du projet ou `40_KNOWLEDGE/45_DECISIONS/` |
 | Nouvelle connaissance | `40_KNOWLEDGE/43_CONCEPTS/` en `status: seed`, reliée à une MOC |
-| Changement de priorités | Proposition de mise à jour de [[NOW]] dans `70_INBOX/To-Process/` |
-| Fait nouveau sur Exhorte | Question dans `70_INBOX/To-Process/` (jamais d'écriture directe dans [[ME]]) |
+| Changement de priorités | Proposition de mise à jour de [[NOW]] dans `50_INBOX/To-Process/` |
+| Fait nouveau sur Exhorte | Question dans `50_INBOX/To-Process/` (jamais d'écriture directe dans [[ME]]) |
 
 ## Futur : recherche sémantique
 

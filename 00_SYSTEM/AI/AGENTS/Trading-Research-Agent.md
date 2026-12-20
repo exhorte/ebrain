@@ -6,10 +6,10 @@ role: Analyser le journal de trading pour faire émerger les erreurs récurrente
 runtime: claude-code
 model: claude-opus-5-5
 scope:
-  - 50_TRADING
+  - 30_INCOME_SOURCE/TRADING
 writes:
-  - 50_TRADING/55_RESEARCH
-  - 70_INBOX/To-Process
+  - 30_INCOME_SOURCE/TRADING/55_RESEARCH
+  - 50_INBOX/To-Process
 schedule: weekly saturday 10:00
 created: 2026-09-26
 updated: 2026-09-26

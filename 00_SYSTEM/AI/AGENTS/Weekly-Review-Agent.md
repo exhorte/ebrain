@@ -8,11 +8,11 @@ model: claude-opus-5-5
 scope:
   - 00_SYSTEM/CONTEXT
   - 10_PERSONAL/11_JOURNAL/01_PLANNING
-  - 20_PROJECTS/ACTIVE
-  - 50_TRADING/54_JOURNAL
-  - 70_INBOX
+  - 20_PROJECTS
+  - 30_INCOME_SOURCE/TRADING/54_JOURNAL
+  - 50_INBOX
 writes:
-  - 70_INBOX/To-Process
+  - 50_INBOX/To-Process
 schedule: weekly sunday 16:00
 created: 2026-09-26
 updated: 2026-09-26
@@ -33,7 +33,7 @@ Préparer un **brief de revue** chaque dimanche avant ma revue ([[Weekly-Review-
 - Inbox : éléments non traités.
 
 ## Sortie
-`70_INBOX/To-Process/YYYY-Www Brief revue.md` :
+`50_INBOX/To-Process/YYYY-Www Brief revue.md` :
 1. La semaine en 5 lignes
 2. Victoires / échecs
 3. Projets : état + prochaine action proposée

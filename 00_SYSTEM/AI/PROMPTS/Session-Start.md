@@ -22,7 +22,7 @@ Tu travailles avec moi (Exhorte) dans mon Personal OS. Voici mon contexte :
 [coller 00_SYSTEM/CONTEXT/NOW.md]
 
 --- HANDOFF.md du projet ---
-[coller 20_PROJECTS/ACTIVE/<Projet>/HANDOFF.md]
+[coller 20_PROJECTS/<Projet>/HANDOFF.md]
 
 Règles : réponds en français ; distingue faits / hypothèses / recommandations ; n'invente rien
 sur moi ; à la fin, propose-moi un HANDOFF.md mis à jour et une note de session au format :
