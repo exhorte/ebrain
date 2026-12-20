@@ -29,15 +29,20 @@ $Vault = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent   # ...\ebrain
 $Stage = Join-Path $env:TEMP 'ebrain_phone_stage'
 
 # Chemins relatifs au vault, toujours exclus
+# Mis à jour le 2026-12-20 (audit complet du vault, voir 00_SYSTEM/HANDOFF.md) : la structure
+# a changé depuis l'écriture initiale de ce script ('20_PROJECTS\ACTIVE' n'existe plus).
 $Exclusions = @(
   '.obsidian',   # Obsidian mobile gère sa propre configuration
   '.claude','.tmp.driveupload', '.tmp.drivedownload', '.trash',
   '10_PERSONAL\\16_LIFE_PRIVATE',
-  '20_PROJECTS\ACTIVE',
-  '30_INCOME_SOURCE\EXPONENTVALUE\PROJECTS'
+  '20_PROJECTS\PROJECTv1',                               # code du projet actif
+  '30_INCOME_SOURCE\EXPONENTVALUE\PROJECTS',             # code des projets ExponentValue (PROJECTv1, EXPONENTVALUE_FINANCIAL, exponentvalue-web)
+  '30_INCOME_SOURCE\TRADING_OS',                         # code de la plateforme, dépôt GitHub propre (exhorte/trading_os)
+  '30_INCOME_SOURCE\trading-operating-system'            # code (ancien projet), contient lui-même du code + sa plateforme
 )
-# Noms de dossiers exclus partout
-$NomsExclus = @('.git', 'node_modules', '.venv', 'venv', '__pycache__', '.next')
+# Noms de dossiers exclus partout (code applicatif, jamais le vault) : '04_code' est la
+# convention (voir .gitignore à la racine du vault) utilisée par les projets sous 30_INCOME_SOURCE/<ENTREPRISE>/
+$NomsExclus = @('.git', 'node_modules', '.venv', 'venv', '__pycache__', '.next', '04_code')
 
 function Write-Etape($m) { Write-Host "`n== $m" -ForegroundColor Cyan }
 

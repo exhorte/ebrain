@@ -11,6 +11,9 @@ verified: false
 
 # HANDOFF — 00_SYSTEM
 
+## Synchro téléphone (2026-12-20, suite)
+`00_SYSTEM/SCRIPTS/sync-telephone.ps1` avait des exclusions obsolètes (`20_PROJECTS\ACTIVE`, qui n'existe plus). Corrigées pour refléter la structure réelle de l'audit ci-dessus : `20_PROJECTS\PROJECTv1`, `30_INCOME_SOURCE\TRADING_OS`, `30_INCOME_SOURCE\trading-operating-system` ajoutés aux exclusions, `04_code` ajouté aux noms de dossiers exclus partout (convention du `.gitignore` pour le code par projet sous `30_INCOME_SOURCE/<ENTREPRISE>/`). Vérifié par simulation puis exécuté : 115 fichiers copiés vers `This PC\A06 de Exhorte\Internal storage\ebrain`, aucun code de projet transféré (vérifié : `TRADING_OS`, `trading-operating-system`, `PROJECTv1`, `ORALEC/04_code` absents de la copie). `40_RESOURCES/LIBRARY` (444 Mo de PDF) exclu automatiquement par le seuil de poids (250 Mo, comportement existant du script, pas changé).
+
 ## Dernière session
 [[00_SYSTEM/SESSIONS/2026-12-20 claude-code - audit complet du vault|2026-12-20 — audit complet du vault et mise à jour des fichiers système]] (voir § ci-dessous), à la suite de [[00_SYSTEM/SESSIONS/2026-12-20 claude-code - restructuration 10_PERSONAL et conventions de nommage|2026-12-20 — restructuration 10_PERSONAL et conventions de nommage]] et du premier push GitHub.
 
