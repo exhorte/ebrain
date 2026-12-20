@@ -1,0 +1,15 @@
+filters:
+  and:
+    - '!file.inFolder("90_TEMPLATES")'
+    - 'review <= today()'
+views:
+  - type: table
+    name: Revues dues
+    order:
+      - file.name
+      - type
+      - status
+      - review
+    sort:
+      - property: review
+        direction: ASC

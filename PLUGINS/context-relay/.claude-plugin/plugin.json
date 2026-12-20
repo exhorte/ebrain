@@ -1,0 +1,12 @@
+{
+  "name": "context-relay",
+  "displayName": "Context Relay",
+  "version": "1.0.0",
+  "description": "Relais de contexte automatique : au seuil de tokens, met à jour la mémoire et le suivi du projet, pousse sur GitHub, vide le contexte et reprend le travail.",
+  "author": {
+    "name": "exhorte"
+  },
+  "repository": "https://github.com/exhorte/claude_skills_plugins",
+  "license": "MIT",
+  "keywords": ["context", "memory", "handoff", "git", "hooks", "clear"]
+}

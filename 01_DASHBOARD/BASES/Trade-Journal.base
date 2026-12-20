@@ -1,0 +1,78 @@
+filters:
+  and:
+    - 'type == "trade"'
+    - '!file.inFolder("90_TEMPLATES")'
+formulas:
+  resultat: 'if(result == "win", "✅", if(result == "loss", "❌", if(result == "breakeven", "➖", "⏳")))'
+properties:
+  formula.resultat:
+    displayName: "±"
+  rr_planned:
+    displayName: "R:R prévu"
+  r:
+    displayName: R
+  risk:
+    displayName: "Risque %"
+views:
+  - type: table
+    name: Journal
+    order:
+      - date
+      - formula.resultat
+      - file.name
+      - market
+      - direction
+      - strategy
+      - session
+      - risk
+      - rr_planned
+      - r
+      - emotion
+    sort:
+      - property: date
+        direction: DESC
+    summaries:
+      r: Sum
+      risk: Average
+      rr_planned: Average
+  - type: table
+    name: Par stratégie
+    groupBy:
+      property: strategy
+      direction: ASC
+    order:
+      - date
+      - market
+      - direction
+      - r
+      - result
+    summaries:
+      r: Sum
+  - type: table
+    name: Par marché
+    groupBy:
+      property: market
+      direction: ASC
+    order:
+      - date
+      - strategy
+      - direction
+      - r
+      - result
+    summaries:
+      r: Sum
+  - type: table
+    name: Erreurs et leçons
+    filters:
+      and:
+        - '!mistake.isEmpty()'
+    order:
+      - date
+      - file.name
+      - emotion
+      - mistake
+      - lesson
+      - r
+    sort:
+      - property: date
+        direction: DESC

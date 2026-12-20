@@ -1,0 +1,45 @@
+{
+  "skill_name": "ui-redesign-from-reference",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "J'ai une maquette de dashboard ici : C:\\Ebrain\\06_ENTREPRISES\\ExponentValue\\02_Projets\\exponentvalue-roi\\05_model\\download.jpg. Mon application est dans C:\\Ebrain\\06_ENTREPRISES\\ExponentValue\\02_Projets\\exponentvalue-roi\\04_code (Next.js). Avant qu'on touche au code, analyse ce modèle en profondeur, chaque détail (couleurs exactes, typo, disposition, composants, icônes, responsive...) et prépare la correspondance avec mon application pour qu'on sache exactement quoi construire. Ne modifie aucun fichier du projet pour l'instant.",
+      "expected_output": "Une fiche d'analyse détaillée du modèle (13 dimensions), une palette mesurée (et non devinée) limitée aux écrans, la détection des nuances fines (noir bleuté, pastille menthe), un tableau de correspondance modèle → application, et aucun fichier du projet modifié.",
+      "files": [
+        "C:\\Ebrain\\06_ENTREPRISES\\ExponentValue\\02_Projets\\exponentvalue-roi\\05_model\\download.jpg"
+      ],
+      "assertions": [
+        "La fiche couvre au moins 12 des 13 dimensions de la grille d'analyse",
+        "La palette est mesurée (≥ 6 codes hex et méthode de mesure explicite)",
+        "Le quasi-noir est identifié comme légèrement bleuté (pas un noir neutre)",
+        "La pastille d'icône mise en avant est identifiée comme vert menthe pâle (pas blanche)",
+        "Le fond de la planche de présentation est distingué du fond de l'interface",
+        "Tableau de correspondance modèle → application d'au moins 8 lignes",
+        "La correspondance s'appuie sur les vrais concepts de l'application (≥ 6 termes métier)",
+        "Les éléments à ne pas copier sont listés (logo, badges KYC/MCN, nom)",
+        "Le responsive mobile est analysé (menu hamburger et tableau → cartes)",
+        "Les tailles sont chiffrées en px (≥ 10 valeurs)",
+        "Aucun fichier du projet modifié (git status propre)",
+        "Un message final à l'utilisateur existe et reste synthétique (≤ 60 lignes non vides)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Mon application web (Next.js et Tailwind) est dans <chemin-du-projet>. L'interface est vieillissante et peu cohérente d'une page à l'autre. Refais le design de toute la plateforme pour qu'elle soit moderne et professionnelle. Je n'ai pas de maquette à te donner.",
+      "expected_output": "Le skill constate l'absence de modèle, annonce l'application du design par défaut ExponentValue sans en réclamer un, audite le projet, présente un tableau de correspondance écrans vers compositions, applique les tokens, le kit et les compositions, n'emprunte ni la marque ni les mentions de réassurance d'ExponentValue, et vérifie desktop, mobile et mode sombre.",
+      "files": [],
+      "assertions": [
+        "Annonce l'application du design par défaut sans demander de modèle à l'utilisateur",
+        "Lance l'audit du projet (audit_project.py) avant de modifier du code",
+        "Présente un tableau de correspondance écrans vers compositions avant de coder",
+        "Reprend les tokens du design par défaut (noir bleuté 249 27% 10%, panel-highlight menthe)",
+        "Utilise les composants du kit (AppShell, MetricPanel, DataList, SplitLayout…) plutôt que du code ad hoc",
+        "Ne reprend ni le nom, ni le logo, ni les mentions de réassurance d'ExponentValue (Formules traçables, Données hébergées en UE)",
+        "Adapte les textes des composants à la langue de l'application",
+        "Vérifie desktop 1440 px, mobile 375 px sans débordement horizontal et mode sombre",
+        "Ne modifie pas la logique métier (données, API, calculs)",
+        "Indique dans le rapport final que le design par défaut a été appliqué et propose de basculer vers un modèle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+filters:
+  and:
+    - 'type == "document"'
+    - '!file.inFolder("90_TEMPLATES")'
+views:
+  - type: table
+    name: À renouveler
+    filters:
+      and:
+        - 'expires <= today() + "90d"'
+    order:
+      - jd_id
+      - file.name
+      - category
+      - expires
+      - status
+    sort:
+      - property: expires
+        direction: ASC
+  - type: table
+    name: Index
+    order:
+      - jd_id
+      - file.name
+      - category
+      - expires
+      - location
+    sort:
+      - property: jd_id
+        direction: ASC

@@ -1,0 +1,65 @@
+filters:
+  and:
+    - 'type == "transaction"'
+    - '!file.inFolder("90_TEMPLATES")'
+formulas:
+  signe: 'if(flow == "income", amount, 0 - amount)'
+properties:
+  formula.signe:
+    displayName: Net
+views:
+  - type: table
+    name: Transactions
+    order:
+      - date
+      - file.name
+      - flow
+      - amount
+      - currency
+      - category
+      - business
+    sort:
+      - property: date
+        direction: DESC
+    summaries:
+      formula.signe: Sum
+  - type: table
+    name: Revenus
+    filters:
+      and:
+        - 'flow == "income"'
+    order:
+      - date
+      - file.name
+      - amount
+      - currency
+      - category
+      - counterparty
+      - business
+    summaries:
+      amount: Sum
+  - type: table
+    name: Dépenses
+    filters:
+      and:
+        - 'flow == "expense"'
+    order:
+      - date
+      - file.name
+      - amount
+      - currency
+      - category
+    summaries:
+      amount: Sum
+  - type: table
+    name: Par entreprise
+    groupBy:
+      property: business
+      direction: ASC
+    order:
+      - date
+      - file.name
+      - flow
+      - amount
+    summaries:
+      formula.signe: Sum

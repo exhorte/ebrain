@@ -1,0 +1,40 @@
+filters:
+  and:
+    - 'type == "resource"'
+    - '!file.inFolder("90_TEMPLATES")'
+views:
+  - type: table
+    name: À consommer
+    filters:
+      and:
+        - 'status == "to-consume"'
+    order:
+      - file.name
+      - format
+      - domain
+      - priority
+      - author
+      - url
+    sort:
+      - property: file.ctime
+        direction: ASC
+  - type: table
+    name: À distiller
+    filters:
+      and:
+        - 'status == "consumed"'
+    order:
+      - file.name
+      - format
+      - domain
+      - rating
+  - type: table
+    name: Par format
+    groupBy:
+      property: format
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - domain
+      - rating

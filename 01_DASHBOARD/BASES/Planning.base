@@ -1,0 +1,57 @@
+filters:
+  and:
+    - '!file.inFolder("90_TEMPLATES")'
+    - or:
+        - 'type == "plan"'
+        - 'type == "daily"'
+views:
+  - type: table
+    name: En cours
+    filters:
+      and:
+        - 'type == "plan"'
+        - 'start <= today()'
+        - 'end >= today()'
+    order:
+      - horizon
+      - file.name
+      - start
+      - end
+      - status
+      - parent
+  - type: table
+    name: Note du jour
+    filters:
+      and:
+        - 'type == "daily"'
+        - 'date == today()'
+    order:
+      - file.name
+      - energy
+      - mood
+  - type: table
+    name: 14 derniers jours
+    filters:
+      and:
+        - 'type == "daily"'
+        - 'date >= today() - "14d"'
+    order:
+      - date
+      - energy
+      - mood
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Tous les plans
+    filters:
+      and:
+        - 'type == "plan"'
+    groupBy:
+      property: horizon
+      direction: ASC
+    order:
+      - file.name
+      - start
+      - end
+      - status

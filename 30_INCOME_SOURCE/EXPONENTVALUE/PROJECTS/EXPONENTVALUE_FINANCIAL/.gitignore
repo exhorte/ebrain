@@ -1,0 +1,28 @@
+# Réglages personnels Claude Code
+.claude/settings.local.json
+**/.claude/settings.local.json
+CLAUDE.local.md
+**/CLAUDE.local.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+**/secrets/
+
+# Dépôts externes clonés manuellement (seul l'index est versionné)
+*/resources/repositories/*/
+!*/resources/repositories/REPOSITORY_INDEX.md
+
+# Données réelles : jamais dans git
+*/resources/data/
+**/*.private.*
+
+# Rapports générés par les scripts
+.project/STRUCTURE_REPORT.md
+
+# Outils
+__pycache__/
+*.pyc
+node_modules/
+.venv/

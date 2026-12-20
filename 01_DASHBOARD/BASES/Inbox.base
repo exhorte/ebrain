@@ -1,0 +1,23 @@
+filters:
+  and:
+    - 'file.inFolder("70_INBOX")'
+    - 'file.ext == "md"'
+    - 'status != "processed"'
+formulas:
+  age: 'file.ctime.relative()'
+properties:
+  formula.age:
+    displayName: Capturé
+  file.folder:
+    displayName: Dossier
+views:
+  - type: table
+    name: À traiter
+    order:
+      - file.name
+      - file.folder
+      - source
+      - formula.age
+    sort:
+      - property: file.ctime
+        direction: ASC

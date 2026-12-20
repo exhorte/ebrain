@@ -1,0 +1,500 @@
+{
+  "meta": {
+    "document": "Profil candidat complet (source de vérité pour la génération de CV, lettres et emails)",
+    "version": "2026-11-05",
+    "schema_version": "1.0",
+    "langue_defaut": "fr",
+    "sources_analysees": [
+      "github.com/exhorte (71 dépôts dont 55 publics au 2026-10-27 ; README lus le 2026-11-05)",
+      "exhorte.dev (accueil + 5 pages projet, 2026-11-05)",
+      "documents du projet 'job applyer' (CV maître, état GitHub, stratégie)"
+    ],
+    "usage": "À lire par l'application d'automatisation de candidature (jobdom / Dossier). Ne contient aucun secret.",
+    "niveaux_de_preuve": {
+      "A": "Livré et vérifiable publiquement (dépôt public, démo en ligne, tests). Citable avec lien.",
+      "B": "Utilisé dans un projet réel mais périmètre limité, ou preuve non publique. Formuler prudemment.",
+      "C": "Notions, cours, exercices, projet d'apprentissage ou expérimental. Seulement si l'offre le demande, étiqueté comme tel.",
+      "N": "Non pratiqué ou non défendable en entretien. Jamais revendiqué ; l'écart doit être déclaré."
+    }
+  },
+
+  "identite": {
+    "nom_complet": "Exhorte BABOKA MBOUMBA",
+    "nom_affiche_en_ligne": "Exhorte Mboumba",
+    "titre": "Software Engineer · AI Engineer (full-stack, IA appliquée, automatisation)",
+    "titre_cv": "Développeur Full-Stack & IA",
+    "localisation": "Dakar, Sénégal",
+    "email": "exhortemboumbaba@gmail.com",
+    "telephone": "+221 78 711 79 99",
+    "liens": {
+      "github": "https://github.com/exhorte",
+      "portfolio": "https://exhorte.dev",
+      "linkedin": "https://www.linkedin.com/in/exhorte-baboka-boumba",
+      "exponentvalue": "https://exponentvalue.com",
+      "x": "https://x.com/exhorte1741",
+      "instagram": "https://www.instagram.com/exhortemboumba/"
+    },
+    "liens_a_ne_pas_mettre_sur_un_cv": ["x", "instagram"],
+    "langues": [
+      { "langue": "français", "niveau": "langue maternelle" },
+      { "langue": "anglais", "niveau": "intermédiaire", "note": "Ne pas écrire 'courant'." }
+    ],
+    "centres_interet": ["course à pied", "échecs"],
+    "incoherences": [
+      "Le profil GitHub pointe vers un autre LinkedIn (exhorte-baboka-mboumba-627885299) que les CV et le portfolio (exhorte-baboka-boumba). Utiliser celui des CV tant que l'utilisateur n'a pas tranché."
+    ]
+  },
+
+  "positionnement": {
+    "en_une_phrase": "Développeur full-stack et ingénieur IA junior basé à Dakar : applications de bout en bout (API Java/Spring Boot, interfaces React/Next.js, PostgreSQL, Docker) avec une IA intégrée de façon fiable (RAG avec sources citées, reconnaissance vocale et LLM exécutés en local, orchestration d'agents).",
+    "resume_fr": "Développeur full-stack et IA, titulaire d'une Licence Professionnelle en Génie Logiciel (ISI Dakar). Je conçois des applications de bout en bout : API REST sécurisées et microservices en Java/Spring Boot, interfaces React/Next.js, bases PostgreSQL, conteneurs Docker. J'intègre l'IA dans des produits réels : assistants RAG avec citations vérifiées, reconnaissance vocale et LLM locaux, assistant conversationnel. Fondateur d'ExponentValue (produits IA et automatisation pour PME d'Afrique de l'Ouest). Je cherche un poste de développeur full-stack, software engineer ou AI engineer à Dakar.",
+    "resume_en": "Full-stack and AI developer holding a Professional Bachelor's degree in Software Engineering (ISI Dakar, 2026). I build end-to-end applications — secured REST APIs and microservices in Java/Spring Boot, React/Next.js front ends, PostgreSQL, Docker — and integrate AI into real products: document-grounded RAG assistants with verified citations, on-device speech recognition and LLMs, conversational assistants. Founder of ExponentValue (AI and automation products for West African SMEs). Based in Dakar, open to software and AI engineering roles.",
+    "principes_ingenierie": [
+      "Résoudre le problème avant de choisir la technologie.",
+      "Systèmes simples, maintenables, bien structurés.",
+      "IA conçue autour de la preuve, de la validation et de la fiabilité (s'abstenir plutôt qu'inventer).",
+      "Tester les comportements critiques, y compris les cas d'échec et de sécurité.",
+      "Automatiser le travail répétitif."
+    ],
+    "arguments_distinctifs": [
+      "Honnêteté technique documentée : les READMEs et pages projet indiquent eux-mêmes les limites.",
+      "De bout en bout : API, web, mobile, desktop, base de données, déploiement (Render, Vercel).",
+      "IA appliquée avec garde-fous : contrôle d'accès à la récupération, abstention, citations vérifiées, détection de conflits de versions, protection contre l'injection de prompt.",
+      "Rythme de production élevé : environ 500 contributions GitHub sur 12 mois ; 55 commits dans 18 dépôts en octobre 2026.",
+      "Entrepreneuriat technique : fondateur d'ExponentValue, produit phare Vozel."
+    ]
+  },
+
+  "situation_et_recherche": {
+    "statut": "Titulaire de la Licence Professionnelle en Génie Logiciel (ISI Dakar, attestation du 2026-09-01). Diplôme obtenu : la demande de stage classique est incertaine (convention à confirmer auprès de l'ISI).",
+    "niveau_experience": "Junior : une mission freelance de trois mois, fondation d'ExponentValue, projets personnels et académiques substantiels.",
+    "localisation_cible": "Dakar ; télétravail et international acceptables si l'offre est vérifiable.",
+    "formules_par_ordre_de_preference_defaut": [
+      "Premier poste encadré",
+      "Stage de pré-embauche gratifié",
+      "Stage-projet / mission payée",
+      "Stage classique seulement avec convention, tuteur et livrables"
+    ],
+    "preference_a_confirmer": true,
+    "disponibilite": null,
+    "duree_stage_souhaitee": null,
+    "pretentions_salariales": null,
+    "regle_donnees_manquantes": "Ne jamais inventer disponibilité, durée ou prétentions salariales : demander à l'utilisateur ou laisser vide.",
+    "intitules_a_considerer": [
+      "Développeur Full-Stack",
+      "Software Engineer",
+      "Backend Developer (Java/Spring)",
+      "AI Engineer / Applied AI",
+      "Développeur IA / RAG",
+      "Automation Engineer",
+      "Solutions Engineer",
+      "Technical Product Builder"
+    ],
+    "intitules_a_ecarter_ou_prudence": [
+      "DevOps/SRE senior",
+      "Architecte",
+      "Data Scientist senior",
+      "Postes exigeant Bac+5 et 3 ans d'expérience (score d'adéquation bas, à annoncer honnêtement)"
+    ]
+  },
+
+  "competences": {
+    "langages": [
+      { "nom": "Java (17/21)", "niveau": "A", "preuves": "Tontyn (API Spring Boot, 56 endpoints) ; dépôts d'apprentissage JEE/Spring" },
+      { "nom": "TypeScript / JavaScript", "niveau": "A", "preuves": "Tontyn web, AI Software Architect, Finway, Fryle, portfolio, jobdom (fork), exponentvalue-roi" },
+      { "nom": "Python", "niveau": "A", "preuves": "HRagentAssistant, medicalAgent, FraudLens, ChurnLens, jobArt (249 tests), Momentum Trader" },
+      { "nom": "Rust", "niveau": "B", "preuves": "Vozel (Tauri 2, 58 tests Rust) — un projet principal" },
+      { "nom": "C# / .NET / WPF", "niveau": "B", "preuves": "Fluent (expérimental)" },
+      { "nom": "PHP / Laravel", "niveau": "B", "preuves": "FinFlow (projet académique L3)" },
+      { "nom": "Dart / Flutter", "niveau": "B", "preuves": "Client mobile de Tontyn" },
+      { "nom": "SQL", "niveau": "A/B", "preuves": "PostgreSQL (projets), MySQL (FinFlow) ; Oracle SQL / PL/SQL en formation, non prouvé publiquement" }
+    ],
+    "backend_architecture": [
+      { "nom": "Spring Boot, API REST, Spring Data/Security", "niveau": "A", "preuves": "Tontyn : JWT, 2FA/OTP, BCrypt, sécurité de méthode, autorisation par tontine, tâche planifiée" },
+      { "nom": "Authentification JWT, OTP/2FA, rôles", "niveau": "A", "preuves": "Tontyn" },
+      { "nom": "FastAPI", "niveau": "A/B", "preuves": "medicalAgent, ChurnLens, jobArt" },
+      { "nom": "Django", "niveau": "B", "preuves": "Momentum Trader" },
+      { "nom": "Node.js", "niveau": "B", "preuves": "slack-agent (sans README), projets Next.js" },
+      { "nom": "Prisma", "niveau": "B", "preuves": "Fryle, jobdom" },
+      { "nom": "Spring Cloud (Gateway, Eureka, Config), Kafka, Redis, OAuth2", "niveau": "B", "verifiable_publiquement": false, "note": "Décrits dans le projet 'Système bancaire distribué' dont le code n'a pas été retrouvé sur GitHub. Présenter comme projet personnel, code local, démonstration sur demande ; jamais avec un lien." },
+      { "nom": "Microservices", "niveau": "B", "verifiable_publiquement": false, "note": "Idem. Tontyn est une architecture 3-tiers, pas des microservices." },
+      { "nom": "Architecture logicielle (ports/adaptateurs, ADR)", "niveau": "A/B", "preuves": "AI Software Architect, Trading OS" }
+    ],
+    "frontend_mobile_desktop": [
+      { "nom": "React, Next.js (13 à 16), Tailwind CSS, shadcn/ui", "niveau": "A" },
+      { "nom": "Flutter", "niveau": "B" },
+      { "nom": "Tauri 2 (Rust + React)", "niveau": "B+" },
+      { "nom": "WPF / .NET", "niveau": "B/C", "note": "Fluent, expérimental" },
+      { "nom": "React Native / Expo", "niveau": "C/B", "note": "Listé sur le portfolio ; peu de preuves publiques lues" }
+    ],
+    "ia_et_donnees": [
+      { "nom": "RAG (récupération, citations, abstention)", "niveau": "A", "preuves": "HRagentAssistant (Qdrant, LangChain, Streamlit, Groq, embeddings Jina), medicalAgent (Pinecone, FastAPI)" },
+      { "nom": "Intégration d'API LLM (Gemini, DeepSeek, Groq, OpenAI)", "niveau": "A", "preuves": "Tontyn (DeepSeek), Fluent, AI Software Architect, Vozel (cloud optionnel)" },
+      { "nom": "LLM / reconnaissance vocale en local (ONNX Runtime, Parakeet-TDT, Whisper)", "niveau": "B+", "preuves": "Vozel : benchmark Parakeet vs whisper.cpp sur audio français ; LLM Qwen2.5-1.5B int4 ; qualité de réécriture jugée inégale par l'auteur" },
+      { "nom": "LangChain", "niveau": "A/B", "preuves": "HRagentAssistant, medicalAgent" },
+      { "nom": "LangGraph", "niveau": "C/B", "preuves": "ai_native_projects : exemple expérimental pédagogique" },
+      { "nom": "Orchestration multi-agents, sorties JSON validées par schéma", "niveau": "B", "decision_utilisateur_en_attente": true, "preuves": "AI Software Architect : moteur d'orchestration, mémoire partagée validée (Ajv), Trigger.dev, clarification humaine avec suspension/reprise testée sur Trigger.dev cloud", "limite": "Seule l'équipe 'Business' est implémentée (3 équipes sur 4 restent spécifiées)." },
+      { "nom": "GraphRAG", "niveau": "C", "note": "Centre d'intérêt déclaré ; dépôts graphrag et graphrag-master à qualifier avant toute mention." },
+      { "nom": "Machine learning (scikit-learn, XGBoost, déséquilibre de classes)", "niveau": "C", "note": "Éducatif : FraudLens, ChurnLens ('educational, not validated'), ML_scratch (privé)." },
+      { "nom": "Prompt engineering", "niveau": "B" },
+      { "nom": "Bases vectorielles : Qdrant, Pinecone", "niveau": "B" }
+    ],
+    "donnees_infrastructure": [
+      { "nom": "PostgreSQL", "niveau": "A" },
+      { "nom": "SQLite", "niveau": "A/B" },
+      { "nom": "MySQL", "niveau": "B" },
+      { "nom": "MongoDB / Redis / TimescaleDB", "niveau": "C/B", "note": "Mentionnés dans les CV ; preuves publiques faibles, sauf TimescaleDB dans Trading OS." },
+      { "nom": "Supabase", "niveau": "B" },
+      { "nom": "Docker / Docker Compose", "niveau": "A/B", "preuves": "Tontyn, jobArt, jobdom, ChurnLens" },
+      { "nom": "Git / GitHub", "niveau": "A" },
+      { "nom": "CI/CD", "niveau": "B", "preuves": "Mission Incogia ; GitHub Actions sur ChurnLens" },
+      { "nom": "Linux", "niveau": "B" },
+      { "nom": "Déploiement Render / Vercel", "niveau": "A" },
+      { "nom": "Gradle / Maven", "niveau": "B" }
+    ],
+    "tests": [
+      { "nom": "JUnit", "niveau": "B", "limite": "Tontyn : uniquement le module assistant IA" },
+      { "nom": "pytest", "niveau": "A", "preuves": "HRagentAssistant (unitaires, intégration, sécurité) ; jobArt (249 tests)" },
+      { "nom": "Vitest", "niveau": "B", "preuves": "AI Software Architect" },
+      { "nom": "Tests Rust", "niveau": "B", "preuves": "Vozel : 58 tests dont 8 ignorés par défaut" },
+      { "nom": "Playwright", "niveau": "B", "preuves": "jobdom" }
+    ],
+    "a_ne_pas_revendiquer_niveau_N": [
+      "Kubernetes",
+      "AWS / Azure / GCP en production",
+      "Terraform",
+      "Ansible",
+      "MuleSoft",
+      "WSO2",
+      "Sopra Banking Amplitude",
+      "Jenkins avancé",
+      "SonarQube",
+      "Nexus en production",
+      "Expérience de production bancaire réelle",
+      "Management d'équipe",
+      "Expérience de niveau Bac+5"
+    ],
+    "mots_cles_ats_legitimes": [
+      "Java", "Spring Boot", "Spring Security", "JWT", "OAuth2", "API REST", "PostgreSQL", "Docker", "Docker Compose",
+      "CI/CD", "Git", "React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Python", "FastAPI", "RAG", "LLM",
+      "Qdrant", "Pinecone", "LangChain", "prompt engineering", "JUnit", "pytest", "Vitest", "Flutter", "Rust", "Tauri",
+      "ONNX Runtime", "Linux", "Render", "Vercel", "Supabase", "Prisma", "architecture logicielle", "tests automatisés"
+    ]
+  },
+
+  "experience": [
+    {
+      "id": "exponentvalue",
+      "poste": "Fondateur & développeur principal",
+      "organisation": "ExponentValue",
+      "debut": "2026",
+      "fin": "aujourd'hui",
+      "precision_date": "Mois de début à confirmer ; écrire '2026'.",
+      "description": "Produits IA et automatisation pour les PME d'Afrique de l'Ouest.",
+      "realisations": [
+        "Produit phare Vozel : application desktop Windows de dictée vocale (Tauri 2 / Rust, React/TypeScript, shadcn/ui, SQLite).",
+        "Reconnaissance vocale locale (Parakeet-TDT sur ONNX Runtime) et option cloud multi-fournisseurs (Groq, OpenAI, Deepgram) désactivée par défaut.",
+        "LLM local Qwen2.5-1.5B quantifié int4 pour le nettoyage de texte ; correction d'hallucinations de chiffres via le décodage.",
+        "Push-to-talk global (hook clavier bas niveau Windows), insertion dans l'application active avec repli presse-papiers."
+      ],
+      "autres_actifs": ["vozelwebsite", "exponentvalue-roi (calculateur ROI, Next.js, Tailwind v4, shadcn/ui)"],
+      "a_ne_pas_citer": ["exponent.com (modèle create-next-app non personnalisé)"],
+      "interdits": "Aucun chiffre d'affaires, client ou équipe déclaré. Ne rien ajouter."
+    },
+    {
+      "id": "incogia",
+      "poste": "Développeur backend mobile (mission freelance)",
+      "organisation": "Incogia Group",
+      "debut": "2026-02",
+      "fin": "2026-04",
+      "realisations": [
+        "Backend d'une application Android d'e-commerce et d'affiliation publiée sur Google Play (50+ utilisateurs actifs).",
+        "Développement, déploiement, débogage, gestion des builds Gradle, intégration continue."
+      ],
+      "interdits": "Durée de trois mois. Ne pas le présenter comme un CDI ni comme un poste d'équipe."
+    }
+  ],
+  "autres_experiences": "Aucune autre expérience professionnelle documentée. Ne pas en créer.",
+
+  "projets": [
+    {
+      "id": "tontyn",
+      "nom": "Tontyn",
+      "description": "Plateforme web/mobile sécurisée de gestion des tontines (projet de fin d'études, 2026).",
+      "niveau": "A",
+      "liens": { "code": "https://github.com/exhorte/TontyneApp", "demo": "https://tontyn-frontend.vercel.app" },
+      "note_demo": "API sur Render : peut mettre environ 1 minute à se réveiller.",
+      "stack": ["Java 17", "Spring Boot 3", "PostgreSQL", "React 18", "Flutter", "Docker", "JWT", "DeepSeek API"],
+      "a_confirmer": "Fournisseur IA : DeepSeek (portfolio) ou Gemini (CV du 2026-09-20).",
+      "vrai": [
+        "Architecture 3-tiers, une API partagée par le web et le mobile.",
+        "56 endpoints REST (source : CV).",
+        "Connexion PIN + code à usage unique, JWT, identifiants hachés, rôles par tontine (manager, membre).",
+        "Vérification d'identité progressive.",
+        "Cycles de cotisation, bénéficiaires, reçus automatiques, relances planifiées quotidiennes, score de fiabilité de paiement.",
+        "Assistant IA avec mode dégradé si le fournisseur est indisponible.",
+        "Docker (API) + Compose (PostgreSQL) ; déployé sur Render et Vercel."
+      ],
+      "limites": [
+        "Tests automatisés uniquement sur le module assistant IA.",
+        "Paiements enregistrés par méthode (Orange Money, Wave) sans intégration d'API de paiement.",
+        "README GitHub court : ne mentionne ni les 56 endpoints, ni les tests, ni la démo."
+      ],
+      "ne_pas_dire": ["microservices", "paiements Wave/Orange intégrés", "couverture de tests complète"]
+    },
+    {
+      "id": "hragentassistant",
+      "nom": "HRagentAssistant",
+      "description": "Assistant RH documentaire (prototype sur données synthétiques).",
+      "niveau": "A",
+      "liens": { "code": "https://github.com/exhorte/HRagentAssistant" },
+      "stack": ["Python", "Streamlit", "Qdrant (embarqué)", "LangChain", "SQLite", "Groq (optionnel)", "Jina embeddings", "pytest"],
+      "vrai": [
+        "Réponses à partir des documents chargés, avec citations vérifiées contre les passages récupérés.",
+        "Abstention si la preuve est insuffisante.",
+        "Détection des conflits entre versions actives d'un même document.",
+        "Accès par rôle (employé / RH) appliqué dans le filtre de récupération et le backend, pas dans le prompt.",
+        "Contenu documentaire traité comme non fiable : injection de prompt neutralisée.",
+        "Fonctionnement hors ligne par défaut ; aucune donnée dans les logs.",
+        "Workflow de demande de congé avec confirmation explicite ; escalade d'une question vers les RH.",
+        "Suite pytest : unitaires, intégration, sécurité."
+      ],
+      "limites": [
+        "Données synthétiques uniquement ; pas de SSO ni de notifications.",
+        "Barrière d'abstention lexicale : refuse les paraphrases éloignées.",
+        "Deux jeux d'évaluation (36 et 15 cas) que le dépôt dit ne pas être une mesure de qualité."
+      ],
+      "ne_pas_dire": ["tout pourcentage de précision"]
+    },
+    {
+      "id": "ai-software-architect",
+      "nom": "AI Software Architect",
+      "description": "Plateforme multi-agents transformant une idée de produit en livrables d'ingénierie (en développement).",
+      "niveau": "B",
+      "liens": { "code": "https://github.com/exhorte/ai-software-architect" },
+      "stack": ["TypeScript", "Next.js 16", "Trigger.dev", "Vercel AI SDK", "Prisma", "PostgreSQL", "Liveblocks", "React Flow", "Gemini (défaut)", "DeepSeek", "Vitest"],
+      "vrai": [
+        "Spécification : workflow du coordinateur, 18 contrats d'agents, schémas JSON.",
+        "Mémoire partagée validée par schéma (Ajv), mise à jour atomique.",
+        "Moteur d'orchestration derrière des ports (testable sans le task runner).",
+        "Pipeline 'Business Team' avec clarification humaine : suspension sur waitpoint, reprise à la réponse, questions sans réponse converties en hypothèses.",
+        "Vérifications de cohérence entre artefacts ; visualisation en temps réel.",
+        "Tests Vitest ; cycle suspend/réponse/reprise exercé sur Trigger.dev cloud."
+      ],
+      "limites": [
+        "Seule l'équipe Business est implémentée ; Architecture, Engineering et Documentation sont spécifiées, non construites.",
+        "Pas de démo publique.",
+        "L'agent de diagrammes produit des nœuds sans arêtes.",
+        "Le canevas collaboratif, l'authentification et la gestion de projets viennent d'une base existante, pas du candidat."
+      ],
+      "ne_pas_dire": ["plateforme multi-agents en production", "18 agents implémentés"]
+    },
+    {
+      "id": "vozel",
+      "nom": "Vozel",
+      "description": "Application Windows de dictée vocale locale (prototype fonctionnel), produit ExponentValue.",
+      "niveau": "B+",
+      "liens": { "code": "https://github.com/exhorte/vozel", "site": "https://vozelwebsite.vercel.app" },
+      "licence": "Tous droits réservés (code public pour examen)",
+      "stack": ["Rust", "Tauri 2", "ONNX Runtime", "React", "TypeScript", "SQLite", "Tailwind CSS", "shadcn/ui"],
+      "vrai": [
+        "Push-to-talk global (Ctrl+Win) via hook clavier Windows.",
+        "ASR local Parakeet-TDT INT8, choisi après benchmark contre whisper.cpp sur du français.",
+        "Nettoyage optionnel par LLM int4 (llama.cpp abandonné pour ONNX Runtime ; int8 abandonné pour int4 après tests de qualité).",
+        "Cloud (Groq, OpenAI, Deepgram) en option, désactivé par défaut, clés masquées dans les logs.",
+        "Historique et dictionnaire en SQLite (accès côté Rust via sqlx).",
+        "58 tests Rust (8 nécessitent le modèle ou une application réelle) ; dictée réelle validée manuellement."
+      ],
+      "limites": [
+        "Windows uniquement (adaptateurs macOS/Linux = placeholders).",
+        "Modèle vocal d'environ 670 Mo à installer séparément.",
+        "Qualité de réécriture inégale.",
+        "Aucun test automatisé de l'interface."
+      ]
+    },
+    {
+      "id": "fluent",
+      "nom": "Fluent",
+      "description": "Dictée française locale pour Windows avec réécriture par profil (expérimental).",
+      "niveau": "C/B",
+      "liens": { "code": "https://github.com/exhorte/Fluent" },
+      "stack": ["C#", ".NET 10", "WPF", "Whisper", "Gemini/DeepSeek (cloud optionnel)", "Supabase (OAuth PKCE)", "SQLite"],
+      "vrai": [
+        "Transcription locale ; réécriture par profil ; insertion sécurisée (jamais dans un champ mot de passe).",
+        "Pas de télémétrie ; audio non enregistré par défaut."
+      ],
+      "limites": [
+        "Phase 07B : contrôles manuels (restauration de session, hors-ligne, déconnexion) encore ouverts.",
+        "Réécriture Cloud indisponible sans backend déployé.",
+        "Arbre de travail Git non propre lors de la dernière mise à jour.",
+        "Statut : expérimental."
+      ],
+      "remarque": "Fluent et Vozel traitent le même besoin avec deux stacks différentes ; ne pas les présenter comme deux produits distincts en production."
+    },
+    {
+      "id": "trading-operating-system",
+      "nom": "Trading Operating System",
+      "description": "Poste de travail de trading intraday pour un utilisateur unique (projet personnel en cours). Pas un bot, pas un EA, pas un backtester ; KPI = taux de conformité au plan, pas le P&L.",
+      "niveau": "B",
+      "liens": { "code": "https://github.com/exhorte/trading-operating-system" },
+      "visibilite_depot": "Privé le 2026-10-27, public le 2026-11-05 : vérifier avant d'inclure le lien.",
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind", "Python (FastAPI, REST + WebSocket)", "API MetaTrader 5 (lecture seule)", "Agent MQL5", "PostgreSQL/TimescaleDB", "Docker"],
+      "attention": "Le CV maître est périmé : il parle d'un backend .NET. L'ADR 0016 a supprimé .NET et SignalR (architecture Python native). Mettre les CV à jour.",
+      "limites": [
+        "Agent MQL5 compilé en mode OBSERVE : jamais éprouvé chez un courtier.",
+        "Recherche d'un edge algorithmique abandonnée sans verdict (ADR 0002, 2026-09-04).",
+        "Usage strictement personnel déclaré dans le dépôt."
+      ],
+      "ne_pas_dire": ["système de trading rentable", "stratégies validées", "trading automatisé en production"]
+    },
+    {
+      "id": "systeme-bancaire-distribue",
+      "nom": "Système bancaire distribué",
+      "description": "Architecture microservices bancaire (authentification, clients, comptes, transactions) — Java 21, Spring Boot, Spring Cloud (Gateway, Eureka, Config), OAuth2/JWT, Kafka, Redis, PostgreSQL par domaine, Docker Compose.",
+      "niveau": "B",
+      "verifiable_publiquement": false,
+      "depot_trouve": false,
+      "note_depots": "Aucun dépôt GitHub retrouvé. Le dépôt privé 'bankingsystem' est un simulateur CLI Java 25/Maven ; 'finway'/'banckway' est un autre projet.",
+      "regle": "Citer sans lien, avec la mention 'code local, démonstration sur demande', et seulement si l'utilisateur confirme où est le code et qu'il peut le démontrer. Sinon, ne pas le placer en tête d'un CV."
+    },
+    {
+      "id": "finway",
+      "nom": "Finway (dépôts finway et banckway)",
+      "description": "Tableau de bord bancaire issu d'un tutoriel (JavaScript Mastery) : comptes liés via Plaid, historique, virements ACH via Dwolla en sandbox.",
+      "niveau": "C",
+      "liens": { "code": "https://github.com/exhorte/finway" },
+      "stack": ["Next.js 16", "React 19", "Tailwind 4", "shadcn/ui", "Appwrite", "Plaid", "Dwolla (sandbox)", "Chart.js", "zod"],
+      "regle": "Présenter comme 'projet d'apprentissage', jamais comme une réalisation originale ni comme 'système bancaire'."
+    },
+    {
+      "id": "jobart",
+      "nom": "jobArt (anciennement JobRadar, renommé le 2026-10-22)",
+      "description": "Veille personnelle d'offres d'emploi, Sénégal d'abord : 10 connecteurs réels, déduplication à 4 niveaux, score /100 explicable par profil, veille planifiée, respect de robots.txt.",
+      "niveau": "A",
+      "liens": { "code": "https://github.com/exhorte/jobArt" },
+      "stack": ["Python 3.12+", "FastAPI", "PostgreSQL", "Alembic", "Next.js", "TypeScript", "Tailwind", "shadcn/ui", "Docker Compose"],
+      "tests": "249 tests backend"
+    },
+    {
+      "id": "jobdom",
+      "nom": "jobdom",
+      "description": "Fork de AienTech/dossier (v1.9.2, AGPL-3.0) : gestionnaire de candidatures auto-hébergé.",
+      "niveau": "C",
+      "liens": { "code": "https://github.com/exhorte/jobdom" },
+      "regle": "Fork d'un projet tiers : ne pas le présenter comme une création originale ; documenter uniquement les modifications propres."
+    },
+    { "id": "momentum-trader", "nom": "Momentum Trader (algoPaperTradingSystem)", "description": "Django : momentum 12-1 sur 50 actions du S&P 500, données Massive, exécution Alpaca via SnapTrade (paper trading).", "niveau": "B/C" },
+    { "id": "elron", "nom": "elron (African Logistics Exchange)", "description": "Prototype de marketplace d'expédition par capacité de transport, couloir Dakar-Abidjan ; sans paiement, politique marchandises non validée juridiquement.", "niveau": "C" },
+    { "id": "fryle", "nom": "Fryle", "description": "Boutique d'électronique (Next.js, React 19, Prisma, PostgreSQL, Stripe Checkout).", "niveau": "B", "liens": { "code": "https://github.com/exhorte/Fryle" } },
+    { "id": "medicalagent", "nom": "medicalAgent", "description": "RAG limité aux PDF médicaux téléversés (FastAPI, LangChain, Pinecone) ; démo avec API Render lente à réveiller.", "niveau": "B", "liens": { "code": "https://github.com/exhorte/medicalAgent" } },
+    { "id": "fraudlens-churnlens", "nom": "FraudLens et ChurnLens", "description": "Projets éducatifs de machine learning (fraude par carte à fort déséquilibre ; churn avec CI, Docker, API FastAPI, application Streamlit).", "niveau": "C", "a_confirmer": "Part de travail personnel à confirmer avec l'utilisateur avant toute mise en avant.", "liens": { "fraudlens": "https://github.com/exhorte/FraudLens", "churnlens": "https://github.com/exhorte/ChurnLens" } },
+    { "id": "finflow", "nom": "FinFlow", "description": "Gestion de microfinance (Laravel 12, PHP 8.2, MySQL, Bootstrap, Chart.js) : cycle de vie du prêt, 3 rôles, amortissement linéaire/dégressif, PAR 30/60/90. Projet académique L3.", "niveau": "B", "liens": { "code": "https://github.com/exhorte/FinFlow" } },
+    { "id": "claude-skills-plugins", "nom": "claude_skills_plugins", "description": "Dépôt personnel : skill 'ui-redesign-from-reference' (évaluation en cours) et plugin 'context-relay' (v1, testé en session réelle).", "niveau": "B", "liens": { "code": "https://github.com/exhorte/claude_skills_plugins" } },
+    { "id": "ai-native-projects", "nom": "ai_native_projects", "description": "Exercices LangChain/LangGraph : classification d'intention, RAG en mémoire, agent de code avec validation humaine.", "niveau": "C", "note": "Projet expérimental et pédagogique." },
+    { "id": "portfolio", "nom": "Portfolio exhorte.dev", "description": "Site personnel (Next.js/TypeScript).", "niveau": "A", "liens": { "site": "https://exhorte.dev" } }
+  ],
+  "depots_a_ne_pas_citer": {
+    "sans_valeur_de_preuve": ["slack-agent", "oralec", "exponent.com", "Introduction", "JEE_EJB_spring_MVC_spring_boot", "ebrain", "graphrag", "graphrag-master (à qualifier)"],
+    "prives_non_citables": ["ML_scratch", "api-node-todo-app", "crudapp-employee", "spring-api-starter", "blog-rest-full-api", "task-app", "store-spring-boot", "restapi-springboot", "ai-web-crawler", "deepseek-ai-web-crawler-main", "hub-llm", "ai_llm_hub", "github-explore", "bankingsystem", "ebrain-dasboard"],
+    "regle": "Les dépôts privés ne peuvent pas être cités comme preuve vérifiable."
+  },
+
+  "formation": [
+    {
+      "diplome": "Licence Professionnelle en Génie Logiciel (Bac+3)",
+      "etablissement": "Institut Supérieur d'Informatique (ISI), Dakar",
+      "periode": "2025-11 à 2026-08",
+      "obtention": "Attestation de réussite du 2026-09-01",
+      "memoire": "Conception et développement d'une plateforme web/mobile sécurisée de gestion des tontines communautaires (Tontyn).",
+      "module_devops": "17,3/20 (à citer seulement si pertinent)"
+    },
+    {
+      "diplome": "L1-L2",
+      "etablissement": "SUP'INFO Dakar",
+      "periode": "2023 à 2025",
+      "mention": "Bien"
+    }
+  ],
+  "baccalaureat": "À afficher uniquement selon le modèle de CV ciblé (banques, ESN/public) ; année et série à reprendre des documents du Drive.",
+  "formations_complementaires": "FORCE-N et formations Udemy figurent sur les CV existants ; reprendre les intitulés exacts de claude/cv-par-cible.md et n'ajouter aucun certificat.",
+
+  "regles_de_generation": {
+    "fermes": [
+      "Ne jamais écrire 'Licence 4'. Statut correct : titulaire d'une Licence Professionnelle en Génie Logiciel (ISI Dakar).",
+      "Ne jamais inventer d'expérience, de diplôme, de compétence, de chiffre, de client ou de date.",
+      "CV : modèle général, 1 page A4, une colonne, ATS-friendly (pas de tableaux complexes).",
+      "Lettre : 3-4 paragraphes, 400 mots maximum, éléments précis de l'offre ou de l'entreprise, accroche forte, appel à l'action ; pas de clichés.",
+      "Langue : français par défaut ; anglais si l'offre est en anglais ou cible un marché anglophone (le signaler).",
+      "Aucun envoi (email, formulaire, message) sans demande explicite de l'utilisateur.",
+      "Déclarer honnêtement dans la lettre les écarts substantiels (Bac+5 exigé, outils bancaires non pratiqués)."
+    ],
+    "decision_en_attente_termes_agents_ia": {
+      "contexte": "Le CV maître a exclu : Multi-Agent Systems, Agent Orchestration, Human-in-the-Loop, AI Agents, Tool Calling, Vercel AI SDK, Kubernetes. Le README GitHub et le portfolio revendiquent désormais AI agents, LangChain, LangGraph et l'orchestration d'agents ; des preuves existent mais limitées à l'équipe Business d'AI Software Architect.",
+      "defaut_sur": "Sur les CV, garder les termes exclus retirés, sauf offre visant explicitement l'orchestration d'agents.",
+      "formulation_si_offre_orchestration": "Orchestration de pipeline d'agents avec mémoire partagée validée par schéma et étape de clarification humaine (une équipe sur quatre implémentée).",
+      "kubernetes": "Reste interdit (niveau N).",
+      "decision_finale": "À prendre par l'utilisateur."
+    },
+    "incoherences_a_corriger_a_la_source": [
+      "LinkedIn différent entre GitHub et CV/portfolio.",
+      "Le portfolio affiche 'Licence in Software Engineering — ISI, 2026' ; un ancien README parlait de 'BSc ISI (2023-2026)', ce qui ne correspond pas au parcours vérifié (SUP'INFO 2023-2025 puis ISI 2025-2026).",
+      "Fournisseur IA de Tontyn : DeepSeek (portfolio) vs Gemini (CV du 2026-09-20).",
+      "CV maître : description de Trading OS périmée (.NET).",
+      "Lien Medium du profil GitHub = https://medium.com/ (non renseigné).",
+      "Mois de début d'ExponentValue à préciser.",
+      "README de Tontyn trop court pour sa valeur réelle.",
+      "Visibilité de trading-operating-system (privé le 2026-10-27, public le 2026-11-05)."
+    ],
+    "score_adequation_format": ["Résumé du poste", "Score honnête (%) avec correspondances / partielles / manquantes", "Points forts", "Écarts", "Recommandation (postuler / postuler avec angle / passer)"]
+  },
+
+  "preuves_par_type_de_poste": {
+    "backend_java_spring": { "mettre_en_avant": ["Tontyn", "Incogia"], "prudence": ["Système bancaire distribué (code non publié)"] },
+    "full_stack": { "mettre_en_avant": ["Tontyn (React + Flutter + Spring)", "Fryle", "AI Software Architect"], "prudence": [] },
+    "ia_rag_applied_ai": { "mettre_en_avant": ["HRagentAssistant", "medicalAgent", "Vozel", "AI Software Architect"], "prudence": ["FraudLens/ChurnLens (éducatifs)"] },
+    "agents_automatisation": { "mettre_en_avant": ["AI Software Architect", "jobArt", "jobdom", "claude_skills_plugins"], "prudence": ["ai_native_projects (pédagogique)"] },
+    "desktop_local_first": { "mettre_en_avant": ["Vozel", "Fluent"], "prudence": ["Fluent = expérimental"] },
+    "fintech_banque": { "mettre_en_avant": ["Tontyn (2FA, score de fiabilité)", "FinFlow (prêts, PAR)"], "prudence": ["Finway (apprentissage)", "Trading OS (cockpit, pas un bot)"] },
+    "devops": { "mettre_en_avant": ["Docker/Compose", "CI/CD (Incogia, ChurnLens)", "Déploiement Render/Vercel"], "ecart_a_declarer": "Pas de Kubernetes, pas de cloud majeur en production." }
+  },
+
+  "ecarts_recurrents": [
+    "Niveau Bac+5 / expérience : Bac+3 avec environ 3 mois de mission professionnelle et un projet fondateur ; plafonner le score sur les offres exigeant Bac+5 et 2-3 ans.",
+    "DevOps/infra : Docker et CI de base uniquement.",
+    "Outils d'intégration bancaire (MuleSoft, WSO2, Amplitude) : non pratiqués.",
+    "Tests : bonne culture mais couverture inégale (Tontyn : module IA seulement ; Vozel : pas de tests UI).",
+    "Anglais : intermédiaire.",
+    "Pas de travail en équipe documenté hors mission Incogia : ne pas prétendre à de l'expérience Scrum/équipe en entreprise."
+  ],
+
+  "gabarits_accroches": [
+    { "type": "backend", "modele": "Mon projet de fin d'études, Tontyn, expose 56 endpoints REST sécurisés (JWT, double facteur, autorisation par groupe) et tourne en ligne ; c'est le type d'API que je souhaite construire chez <entreprise>." },
+    { "type": "ia_rag", "modele": "J'ai construit un assistant RH qui préfère s'abstenir plutôt que d'inventer : citations vérifiées, contrôle d'accès appliqué à la récupération, tests de sécurité." },
+    { "type": "ecart_assume", "modele": "Je n'ai pas encore pratiqué <outil> ; en revanche j'ai <équivalent prouvé>, et je peux prendre <outil> en main en <durée réaliste ou 'à définir'>." }
+  ],
+
+  "usage_jobdom": {
+    "principe": "Dossier est mono-utilisateur : le profil se saisit dans l'interface. Ce fichier sert de référence à copier ; il n'est pas importé automatiquement.",
+    "champs_conseilles": {
+      "titre": "Développeur Full-Stack & IA",
+      "resume": "positionnement.resume_fr (ou resume_en si UI/documents en anglais)",
+      "projets": ["tontyn", "hragentassistant", "ai-software-architect", "vozel", "jobart", "finflow", "fryle"],
+      "competences": "Niveaux A et B uniquement"
+    },
+    "confidentialite": "Ne pas committer ce fichier dans 04_code (dépôt public AGPL-3.0) : il contient des coordonnées personnelles. Le garder dans 02_context ou l'ajouter au .gitignore.",
+    "agent": "L'agent de recherche de Dossier ne doit jamais envoyer ni postuler."
+  },
+
+  "questions_ouvertes": [
+    "Prétentions salariales / gratification minimale ; type de contrat prioritaire.",
+    "Disponibilité (date de début) et durée de stage éventuelle.",
+    "Où se trouve le code du 'Système bancaire distribué' et peut-il être démontré ?",
+    "Assumer ou retirer les termes 'AI agents / orchestration' sur les CV ?",
+    "Fournisseur IA réel de Tontyn : DeepSeek ou Gemini ?",
+    "Quel LinkedIn est le bon ?",
+    "Part personnelle de travail dans FraudLens et ChurnLens ?",
+    "Mois de début d'ExponentValue ; existence de clients ou d'utilisateurs de Vozel.",
+    "Mobilité (télétravail international, hors Dakar) ?",
+    "Convention de stage possible avec l'ISI après l'obtention du diplôme ?"
+  ]
+}

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Box FTTH / xG Box — Offres mobiles (S47-2026) — reconstruction</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1f2430; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #7d828b; }
+.page { width: 297mm; height: 210mm; background: #fff; position: relative; overflow: hidden; break-after: page; page-break-after: always; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+@media screen { .page { margin: 14px auto; box-shadow: 0 3px 14px rgba(0,0,0,.35); } }
+.foot { position: absolute; bottom: 3.2mm; right: 8mm; font-size: 7px; color: #a3a8b0; letter-spacing: .2px; }
+svg.ic { width: 26px; height: 26px; color: #4a505b; }
+.b { font-weight: 700; }
+
+/* ---------- couverture ---------- */
+.cover svg.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover .title { position: absolute; left: 0; top: 520px; width: 1122px; display: flex; align-items: center; }
+.cover .t1 { width: 744px; text-align: right; font-family: Cambria, "Times New Roman", serif; font-size: 52px; letter-spacing: 2.5px; color: #262b4d; padding-right: 22px; }
+.cover .sep { width: 1.5px; height: 86px; background: #8d919b; }
+.cover .t2 { padding-left: 18px; font-family: Cambria, "Times New Roman", serif; font-size: 19px; line-height: 1.25; color: #5d616c; letter-spacing: .6px; }
+
+/* ---------- L'actu Co ---------- */
+.actu { display: flex; align-items: center; gap: 26px; }
+.logo { display: flex; align-items: center; gap: 4px; }
+.logo svg { width: 46px; height: 46px; color: #2b2f38; }
+.logo .name { font-size: 21px; font-weight: 600; color: #2b2f38; display: flex; flex-direction: column; line-height: 1; }
+.wk { display: inline-block; margin-top: 5px; font-size: 9px; font-weight: 600; color: #fff; background: #8a8f98; border-radius: 8px; padding: 2px 10px; align-self: flex-start; }
+.pills { display: flex; align-items: center; }
+.pills span { background: #32363f; color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .5px; padding: 9px 26px; border-radius: 22px; }
+.pills span.alt { background: #6d727c; }
+.pills i { width: 18px; height: 2px; background: #32363f; }
+.big-logo { font-weight: 800; font-style: italic; letter-spacing: -.5px; color: #2f3440; }
+.big-logo .dot { color: #00a3cf; }
+
+/* ---------- page 2 : tableau comparatif ---------- */
+.p2 .stag { position: absolute; left: 58px; top: 22px; background: #6f747e; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 14px; border-radius: 3px 3px 0 0; }
+table.cmp { position: absolute; left: 14px; top: 36px; border-collapse: separate; border-spacing: 2.5px; table-layout: fixed; width: 1094px; }
+.cmp th, .cmp td { text-align: center; vertical-align: middle; font-size: 8.8px; line-height: 1.24; padding: 7px 4px; }
+.cmp td { background: #e6e8ec; color: #2a2f3a; }
+.cmp td.lbl { background: transparent; padding: 0; }
+.cmp td.lbl small { display: block; font-size: 6.5px; font-weight: 700; color: #5a606b; line-height: 1.1; }
+.cmp th.hm { background: #343943; color: #fff; font-size: 21px; font-weight: 700; text-align: left; padding: 0 0 0 12px; height: 62px; position: relative; letter-spacing: -.2px; }
+.cmp th.hm::before { content: ""; position: absolute; left: 7px; top: 7px; width: 34px; height: 9px; background-image: radial-gradient(#8f95a0 1.1px, transparent 1.3px); background-size: 5px 5px; }
+.cmp th.hs { background: #7b808a; color: #fff; font-size: 11px; font-weight: 700; height: 62px; padding: 3px; position: relative; }
+.cmp th.hs .tlv { position: absolute; left: -2px; right: -2px; top: -16px; background: #343943; color: #fff; font-size: 11px; padding: 2px 0 1px; }
+.cmp .spd { display: flex; align-items: center; justify-content: center; gap: 3px; height: 54px; }
+.cmp .spd svg.wf { width: 26px; height: 26px; flex: none; }
+.cmp .rates { font-size: 9.5px; font-weight: 600; text-align: left; line-height: 1.25; white-space: nowrap; }
+.cmp .rates em { display: block; font-size: 7px; font-style: italic; font-weight: 400; color: #555b66; white-space: normal; }
+.cmp svg.dev { height: 50px; width: auto; flex: none; }
+.cmp .tvc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 96px; }
+.cmp .tvc svg.dec { width: 66px; height: 22px; }
+.cmp .tvc .s { font-size: 7.3px; font-style: italic; color: #4d535e; }
+.cmp td.blank { background: #fff; }
+.cmp td.ban { background: #3f444f; color: #fff; font-weight: 700; font-size: 11px; height: 24px; }
+.cmp td.pr { background: #2f343e; color: #fff; font-weight: 700; font-size: 9.2px; }
+.cmp td.pr i { font-weight: 400; font-size: 8px; display: block; }
+.cmp td.eng { background: #eceef1; font-size: 9px; }
+.cmp svg.chk { width: 20px; height: 20px; color: #2f343e; }
+.btv { font-weight: 800; color: #2f343e; letter-spacing: -.3px; }
+.btv::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 2px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8c929c 0 30%, #2f343e 32%); vertical-align: -1px; }
+.wgar { display: inline-flex; align-items: center; border: 1.3px solid #2f343e; font-size: 7.5px; font-weight: 800; padding: 1px 3px; line-height: 1; margin-right: 4px; flex: none; }
+.wgar span { display: flex; flex-direction: column; }
+
+/* ---------- page 3 ---------- */
+.p3 .actu { position: absolute; left: 22px; top: 70px; }
+.p3 .ri { position: absolute; left: -64px; top: 50%; transform: translateY(-50%); width: 46px; display: flex; justify-content: center; }
+.p3 .interne { position: absolute; left: 30px; top: 600px; background: #8a8f98; color: #fff; font-size: 7px; font-weight: 700; padding: 2px 16px; letter-spacing: .5px; }
+.p3 .card { position: absolute; left: 92px; top: 228px; width: 342px; }
+.p3 .card .hd { background: #3b404a; color: #fff; text-align: center; font-weight: 700; font-size: 17px; padding: 6px 0; }
+.p3 .card .row { position: relative; border: 1.4px solid #3b404a; margin-top: 6px; text-align: center; font-size: 10.5px; padding: 6px 4px; color: #2a2f3a; }
+.p3 .card .row.b { font-weight: 700; }
+.p3 .card .row.eng { border-width: 2.4px; }
+.p3 .card .row.tall { padding: 11px 4px; }
+.p3 .devs { position: absolute; left: 340px; top: 566px; display: flex; align-items: flex-end; }
+.p3 .promo { position: absolute; left: 472px; top: 178px; width: 556px; height: 305px; background: #15171c; overflow: hidden; color: #fff; }
+.p3 .promo svg.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.p3 .promo h3 { position: absolute; left: 0; right: 0; top: 10px; margin: 0; text-align: center; font-size: 23px; font-weight: 800; letter-spacing: -.2px; }
+.p3 .promo .pbox { position: absolute; left: 118px; top: 60px; background: #d9dbdf; color: #1d2027; border-radius: 12px; padding: 8px 20px 8px; width: 165px; text-align: center; }
+.p3 .promo .pbox .n { font-size: 46px; font-weight: 800; line-height: .95; }
+.p3 .promo .pbox .c { display: inline-flex; flex-direction: column; vertical-align: top; font-size: 18px; font-weight: 800; line-height: 1; margin-top: 4px; text-align: left; }
+.p3 .promo .pbox .c small { font-size: 11px; font-weight: 500; }
+.p3 .promo .pbox .l1 { font-size: 7.5px; margin-top: 4px; }
+.p3 .promo .pbox .l2 { font-size: 7.5px; font-style: italic; }
+.p3 .promo .rates { position: absolute; left: 20px; top: 210px; font-size: 14px; font-weight: 700; }
+.p3 .promo .donor { position: absolute; left: 160px; top: 236px; background: #d9dbdf; color: #1d2027; border-radius: 8px; padding: 5px 12px; font-size: 8.5px; text-align: center; width: 182px; line-height: 1.2; }
+.p3 .promo .donor b { font-size: 10.5px; }
+
+/* ---------- page 4 ---------- */
+.p4 .cards { position: absolute; left: 20px; top: 76px; width: 1082px; display: flex; justify-content: space-between; }
+.p4 .col { width: 340px; }
+.p4 .bcard { border: 2.4px solid #8c919b; border-radius: 22px; height: 452px; padding: 8px 16px 10px; position: relative; text-align: center; }
+.p4 .bcard h2 { margin: 2px 0 6px; font-size: 33px; font-weight: 800; color: #4a4f5a; letter-spacing: -.5px; }
+.p4 .top { display: flex; align-items: center; gap: 8px; text-align: center; height: 118px; }
+.p4 .top svg.dev { height: 104px; width: auto; flex: none; }
+.p4 .specs { flex: 1; font-size: 12.5px; line-height: 1.45; color: #2e333d; }
+.p4 .specs .wfl { display: flex; align-items: center; justify-content: center; gap: 3px; font-style: italic; font-size: 11px; }
+.p4 .specs .wfl svg { width: 24px; height: 24px; }
+.p4 .calls { font-size: 12px; line-height: 1.3; margin: 8px 0 10px; color: #2e333d; }
+.p4 .newpill { position: relative; border: 2px solid #6d727c; border-radius: 22px; margin: 18px 6px 10px; padding: 9px 12px; font-size: 14px; font-weight: 700; color: #5a5f6a; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.p4 .new { background: #5e636d; color: #fff; font-size: 10px; font-weight: 700; padding: 4px 11px; border-radius: 14px; }
+.p4 .newpill .new { position: absolute; top: -14px; }
+.p4 .newpill .new.l { left: -6px; }
+.p4 .newpill .new.r { right: -6px; }
+.p4 .dec4k { display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 13px; font-weight: 700; color: #5a5f6a; margin: 18px 0 12px; }
+.p4 .btvl { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: #5a5f6a; margin-bottom: 8px; }
+.p4 .btvl .btvb { display: flex; flex-direction: column; align-items: center; font-size: 7.5px; line-height: 1.1; color: #2f343e; }
+.p4 .btvl .btvb .btv { font-size: 20px; }
+.p4 .btvl .btvb .inv { background: #2f343e; color: #fff; padding: 0 2px; }
+.p4 .prices { display: flex; justify-content: space-around; align-items: flex-start; margin-top: 4px; }
+.p4 .prices .pl { font-size: 10px; color: #3f4450; }
+.p4 .prices .pl .big-logo { font-size: 21px; }
+.p4 .pz { display: inline-flex; align-items: flex-start; color: #4a4f5a; font-weight: 800; }
+.p4 .pz b { font-size: 42px; line-height: 1; }
+.p4 .pz span { display: flex; flex-direction: column; font-size: 15px; line-height: 1; margin-top: 4px; }
+.p4 .pz span small { font-size: 11px; font-weight: 500; }
+.p4 .prices em { display: block; font-size: 9px; color: #3f4450; }
+.p4 .prices .after { font-size: 10px; color: #3f4450; margin-top: 2px; }
+.p4 .feat { margin: 12px 30px 0 46px; position: relative; }
+.p4 .feat .fr { background: #e3e5e9; margin-bottom: 4px; font-size: 9px; text-align: center; padding: 6px 8px; color: #4a4f5a; min-height: 28px; display: flex; align-items: center; justify-content: center; position: relative; }
+.p4 .feat .fr svg.ic { position: absolute; left: -44px; width: 30px; height: 30px; }
+.p4 .feat .fr .lbl2 { position: absolute; left: -48px; top: 33px; width: 40px; font-size: 6.4px; font-weight: 700; line-height: 1.1; color: #4a4f5a; }
+.p4 .feat svg.chk { width: 20px; height: 20px; color: #3f4450; }
+
+/* ---------- page 5 ---------- */
+.p5 .wk5 { position: absolute; left: 154px; top: 92px; background: #6f747e; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 14px; border-radius: 14px; }
+.p5 .swoosh { position: absolute; left: 104px; top: 92px; width: 46px; height: 8px; border-bottom: 3px solid #3b404a; border-radius: 0 0 50% 50%; }
+.p5 .rule { position: absolute; top: 101px; height: 1px; background: #b8bcc3; }
+.p5 h1 { position: absolute; left: 322px; top: 116px; margin: 0; font-size: 31px; font-weight: 700; color: #232733; letter-spacing: -.4px; }
+.p5 h1 .one { font-size: 38px; font-weight: 800; font-style: italic; letter-spacing: -2px; margin-right: 6px; }
+.p5 h1 sup { font-size: 16px; }
+.p5 .frame { position: absolute; left: 218px; top: 172px; width: 728px; height: 364px; border: 2px solid #c3c6cc; border-radius: 6px; background: #f5f6f8; }
+.p5 .frame .fh { background: #6f747e; color: #fff; text-align: center; font-weight: 700; font-size: 12px; padding: 3px 0; border-radius: 4px 4px 0 0; }
+.p5 .frame .intro { text-align: center; font-size: 11px; margin: 8px 0; color: #2a2e38; }
+.p5 .offer { position: absolute; top: 58px; width: 312px; height: 168px; border: 1.6px solid #2c3039; border-radius: 10px; background: #fff; padding: 5px 12px; }
+.p5 .offer h4 { margin: 0; font-size: 14px; color: #1e222b; }
+.p5 .offer .mir { font-size: 8.5px; font-style: italic; color: #4d525d; margin-bottom: 2px; }
+.p5 .offer ul { margin: 0; padding: 0; list-style: none; font-size: 9.2px; line-height: 1.3; }
+.p5 .offer li { display: flex; gap: 6px; margin-bottom: 3px; align-items: flex-start; }
+.p5 .offer li::before { content: ""; flex: none; width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #2c3039; transform: rotate(25deg); margin-top: 1px; }
+.p5 .offer .eng { position: absolute; left: 22px; right: 22px; bottom: 6px; background: #d9dbdf; border-radius: 10px; text-align: center; font-size: 9.5px; font-weight: 700; padding: 3px 0; }
+.p5 .plus { position: absolute; left: 342px; top: 118px; width: 40px; height: 40px; }
+.p5 .tip { position: absolute; left: 140px; top: 400px; width: 40px; height: 50px; color: #4a4f5a; }
+.p5 .magento { position: absolute; left: 0; right: 0; top: 236px; text-align: center; font-size: 12.5px; font-weight: 700; color: #6a6f79; }
+.p5 .bigp { position: absolute; left: 22px; top: 266px; color: #6a6f79; font-weight: 800; display: flex; align-items: flex-start; }
+.p5 .bigp b { font-size: 44px; line-height: 1; }
+.p5 .bigp span { display: flex; flex-direction: column; font-size: 17px; line-height: 1; margin-top: 3px; }
+.p5 .bigp small { font-size: 12px; font-weight: 500; }
+.p5 .pl1 { position: absolute; left: 156px; top: 264px; width: 40px; height: 40px; }
+.p5 .excl { position: absolute; left: 204px; top: 271px; width: 290px; height: 26px; border: 1.5px solid #2c3039; border-radius: 13px; text-align: center; font-weight: 700; font-size: 12px; line-height: 23px; background: #fff; }
+.p5 .exn { position: absolute; left: 504px; top: 266px; width: 218px; font-size: 8px; line-height: 1.3; color: #3a3e48; }
+.p5 .eq { position: absolute; left: 160px; top: 322px; width: 34px; height: 14px; border-top: 4px solid #c6c9ce; border-bottom: 4px solid #c6c9ce; }
+.p5 .defi { position: absolute; left: 208px; top: 316px; font-size: 14.5px; font-weight: 700; color: #2a2e38; }
+.p5 .plein { position: absolute; left: 452px; top: 316px; background: #6f747e; color: #fff; font-size: 10px; font-weight: 700; padding: 4px 16px; border-radius: 4px; }
+.p5 .nonbig { position: absolute; left: 640px; top: 311px; font-size: 9px; font-style: italic; color: #4a4f5a; line-height: 1.25; }
+.p5 .panel { position: absolute; top: 560px; border: 2px solid #c3c6cc; border-radius: 6px; background: #f5f6f8; }
+.p5 .panel .ph { background: #6f747e; color: #fff; text-align: center; font-weight: 700; font-size: 12px; padding: 3px 0; }
+.p5 .panel.l { left: 120px; width: 470px; height: 152px; }
+.p5 .panel.r { left: 610px; width: 400px; height: 152px; }
+.p5 .panel.l h5 { margin: 8px 0 4px 54px; font-size: 12.5px; }
+.p5 .panel.l q { display: block; margin: 0 20px 0 54px; font-size: 10px; font-style: italic; line-height: 1.35; quotes: "« " " »"; }
+.p5 .panel.l .conf { margin: 8px 20px 0 54px; border: 1.4px solid #2c3039; border-radius: 12px; font-size: 9.5px; font-weight: 700; text-align: center; padding: 2px 0; background: #fff; }
+.p5 .panel.r .pi { text-align: center; font-size: 9.3px; margin: 7px 6px 4px; }
+.p5 .panel.r .pi b { color: #6a6f79; }
+.p5 .tools { display: flex; gap: 10px; padding: 0 10px; font-size: 8.3px; line-height: 1.3; }
+.p5 .tools .tc { flex: 1; }
+.p5 .tools .tt { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 10px; color: #6a6f79; margin-bottom: 2px; }
+.p5 .tools .tt svg { width: 16px; height: 22px; color: #6a6f79; }
+.p5 .tools ul { margin: 0; padding-left: 12px; }
+
+/* ---------- page 6 ---------- */
+.p6 .side { position: absolute; left: 34px; top: 286px; width: 160px; font-size: 14.5px; font-weight: 600; color: #6a6f79; line-height: 1.3; text-align: right; }
+.p6 .xg { position: absolute; top: 236px; }
+.p6 .xg .sh { border: 2px solid #8c919b; border-top: none; border-radius: 0 0 48% 48% / 0 0 28% 28%; background: #e6e8ec; position: relative; }
+.p6 .xg .h { background: #6f747e; color: #fff; text-align: center; font-weight: 700; font-size: 13px; padding: 6px 0; border: 2px solid #8c919b; border-bottom: none; }
+.p6 .xg .se { background: #fff; text-align: center; font-size: 10.5px; padding: 5px 0; border-bottom: 1.5px solid #8c919b; }
+.p6 .xg .pr { background: #fff; text-align: center; padding: 6px 4px; border-bottom: 1.5px solid #8c919b; color: #3a3e48; }
+.p6 .xg .pr .m { font-size: 17px; font-weight: 800; }
+.p6 .xg .pr .s { font-size: 10px; }
+.p6 .xg .imgs { display: flex; justify-content: space-around; align-items: flex-end; padding: 8px 8px 0; }
+.p6 .xg .imgs figure { margin: 0; text-align: center; font-size: 11px; font-weight: 700; color: #3a3e48; position: relative; }
+.p6 .xg .imgs figure svg.dev { height: 84px; width: auto; display: block; margin: 4px auto 0; }
+.p6 .xg .imgs figure svg.wf { position: absolute; right: -24px; bottom: 30px; width: 24px; height: 24px; }
+.p6 .xg .tagd { position: absolute; left: 50%; transform: translateX(-50%); bottom: -24px; background: #3f444f; color: #fff; font-size: 9.5px; font-weight: 700; text-align: center; padding: 6px 14px; border-radius: 8px; white-space: nowrap; line-height: 1.25; }
+
+/* ---------- page 7 ---------- */
+.p7 .pan { position: absolute; top: 180px; height: 350px; background: #dfe1e5; }
+.p7 .pan.l { left: 62px; width: 498px; }
+.p7 .pan.r { left: 620px; width: 370px; height: 348px; top: 172px; }
+.p7 .pan.l h3 { margin: 14px 0 0 10px; font-size: 15.5px; font-weight: 700; color: #3a3e48; }
+.p7 .cert { position: absolute; left: 34px; top: 66px; width: 70px; height: 44px; }
+.p7 .pan.l svg.dev { position: absolute; left: 10px; top: 126px; width: 128px; height: 140px; }
+.p7 .pan.l ul { position: absolute; left: 160px; top: 100px; width: 320px; margin: 0; padding-left: 14px; font-size: 13.5px; line-height: 1.32; color: #3a3e48; }
+.p7 .pan.l ul li { margin-bottom: 2px; }
+.p7 .pan.r h3 { margin: 12px 0 0; text-align: center; font-size: 29px; font-weight: 800; color: #2a2e38; }
+.p7 .pan.r .sub { text-align: center; font-size: 11.5px; color: #3a3e48; }
+.p7 .pan.r .imgs { position: absolute; left: 40px; top: 92px; display: flex; align-items: flex-end; gap: 10px; }
+.p7 .pan.r .rep { position: absolute; left: 262px; top: 150px; font-size: 8px; color: #3a3e48; width: 90px; }
+.p7 .pan.r .se { position: absolute; left: 0; right: 0; top: 232px; text-align: center; font-size: 8.5px; color: #3a3e48; }
+.p7 .pan.r .px { position: absolute; left: 0; right: 0; top: 252px; text-align: center; font-size: 28px; font-weight: 800; color: #2a2e38; }
+.p7 .pan.r .bot { position: absolute; left: 70px; top: 296px; display: flex; align-items: center; gap: 12px; font-size: 8px; color: #3a3e48; }
+.p7 .pan.r .bot svg.wf { width: 32px; height: 32px; }
+.p7 .pan.r .tv { display: flex; flex-direction: column; align-items: center; font-weight: 700; font-size: 8px; }
+.p7 .pan.r .tv svg { width: 40px; height: 26px; color: #3a3e48; }
+
+/* ---------- page 9 ---------- */
+.p9 .actu { position: absolute; left: 28px; top: 70px; }
+.p9 .logo svg { width: 56px; height: 56px; }
+.p9 .logo .name { font-size: 25px; }
+.p9 .pills span { font-size: 15px; padding: 10px 30px; }
+table.mob { position: absolute; left: 16px; top: 146px; width: 1090px; border-collapse: separate; border-spacing: 2px 3px; table-layout: fixed; }
+.mob td, .mob th { text-align: center; vertical-align: middle; font-size: 9px; line-height: 1.22; padding: 2px 3px; }
+.mob th.grp { font-size: 9.5px; font-weight: 700; text-align: left; color: #2a2e38; padding: 0 2px; height: 14px; }
+.mob th.h { background: #3b404a; color: #fff; font-size: 14px; font-weight: 700; height: 34px; position: relative; padding-top: 6px; }
+.mob th.h.sub { background: #2a2e36; }
+.mob th.h .g5 { position: absolute; left: 3px; top: 1px; font-size: 6.5px; font-weight: 700; color: #c9ccd2; }
+.mob td { background: #e6e8ec; color: #2a2e38; }
+.mob td.e { background: transparent; }
+.mob td.lb { background: transparent; padding: 0; }
+.mob td.lb .box { border: 1.5px solid #6f747e; border-radius: 8px; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; font-size: 7.5px; font-weight: 700; color: #4a4f5a; padding: 2px; }
+.mob td.lb svg.ic { width: 24px; height: 24px; }
+.mob td.p { background: #3f444f; color: #fff; }
+.mob td.p.d { background: #2a2e36; }
+.mob .pz { display: inline-flex; align-items: flex-start; font-weight: 800; }
+.mob .pz b { font-size: 30px; line-height: 1; }
+.mob .pz span { display: flex; flex-direction: column; font-size: 11px; line-height: 1; margin-top: 2px; text-align: left; }
+.mob .pz span small { font-size: 8.5px; font-weight: 500; }
+.mob .x12 { font-size: 7.5px; font-style: italic; display: block; text-align: left; margin-left: 4px; }
+.mob .pp { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.mob .pp em { font-style: normal; font-size: 12px; font-weight: 700; }
+.mob .bigl { font-size: 10px; font-weight: 800; font-style: italic; }
+.mob .disc { font-size: 22px; font-weight: 800; color: #2a2e38; line-height: 1; }
+.mob .disc sup { font-size: 11px; }
+.mob .vsep { border-left: 1.5px dashed #9aa0a8 !important; }
+.mob .arr { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.mob .arr svg { width: 22px; height: 22px; color: #3a3e48; flex: none; }
+</style>
+</head>
+<body>
+
+<!-- ======================= BIBLIOTHÈQUE D'ILLUSTRATIONS ======================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="gDark" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#555b64"/><stop offset=".3" stop-color="#23272d"/><stop offset="1" stop-color="#121417"/>
+  </linearGradient>
+  <linearGradient id="gDarkV" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="#3b4048"/><stop offset="1" stop-color="#15171b"/>
+  </linearGradient>
+  <linearGradient id="gWhite" x1="0" x2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef0f2"/><stop offset="1" stop-color="#cfd3d8"/>
+  </linearGradient>
+  <radialGradient id="gPlanet" cx=".35" cy=".35" r=".75">
+    <stop offset="0" stop-color="#5d6470"/><stop offset=".6" stop-color="#2a2e36"/><stop offset="1" stop-color="#15171c"/>
+  </radialGradient>
+  <pattern id="pMesh" width="5" height="5" patternUnits="userSpaceOnUse">
+    <circle cx="2.5" cy="2.5" r="1" fill="#3e444c"/>
+  </pattern>
+  <pattern id="pPetals" width="150" height="150" patternUnits="userSpaceOnUse" x="-20" y="-6">
+    <rect width="150" height="150" fill="#4c5058"/>
+    <g fill="none" stroke="#f2f2f2" stroke-width="12">
+      <circle cx="0" cy="0" r="106"/><circle cx="150" cy="0" r="106"/>
+      <circle cx="0" cy="150" r="106"/><circle cx="150" cy="150" r="106"/>
+    </g>
+  </pattern>
+  <pattern id="pChev" width="9" height="9" patternUnits="userSpaceOnUse">
+    <rect width="9" height="9" fill="#f1f2f4"/>
+    <path d="M2 6 L4.5 3.5 L7 6" fill="none" stroke="#c3c7cd" stroke-width=".9"/>
+  </pattern>
+  <pattern id="pStars" width="180" height="120" patternUnits="userSpaceOnUse">
+    <circle cx="12" cy="18" r=".9" fill="#fff" opacity=".8"/><circle cx="47" cy="66" r=".6" fill="#fff" opacity=".6"/>
+    <circle cx="83" cy="12" r="1.2" fill="#fff" opacity=".9"/><circle cx="121" cy="44" r=".7" fill="#fff" opacity=".7"/>
+    <circle cx="160" cy="92" r="1" fill="#fff" opacity=".8"/><circle cx="31" cy="104" r=".8" fill="#fff" opacity=".5"/>
+    <circle cx="102" cy="88" r=".5" fill="#fff" opacity=".6"/><circle cx="141" cy="10" r=".6" fill="#fff" opacity=".7"/>
+    <circle cx="66" cy="38" r=".5" fill="#fff" opacity=".5"/><circle cx="173" cy="55" r=".7" fill="#fff" opacity=".6"/>
+  </pattern>
+
+  <!-- WiFi -->
+  <symbol id="wifi-arcs" viewBox="0 0 42 42">
+    <g fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+      <path d="M7 27 A 8 8 0 0 1 15 35"/><path d="M7 19 A 16 16 0 0 1 23 35"/><path d="M7 11 A 24 24 0 0 1 31 35"/>
+    </g>
+    <circle cx="7.5" cy="34.5" r="2.7" fill="currentColor"/>
+  </symbol>
+
+  <!-- Pictos de ligne -->
+  <symbol id="i-gauge" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 23 A11.5 11.5 0 1 1 27 23"/><path d="M16 21 L22 12"/><path d="M8 16 l2 1 M16 9 v2 M24 16 l-2 1"/></g><circle cx="16" cy="21" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 32 32"><path d="M10 5h4l2 6-3 2a14 14 0 0 0 6 6l2-3 6 2v4a3 3 0 0 1-3 3A20 20 0 0 1 7 8a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="24" height="16" rx="2"/><path d="M12 27h8 M16 22v5"/></g></symbol>
+  <symbol id="i-install" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 L15 6 L26 16"/><path d="M7 14 V27 H22"/><path d="M17 26 L27 16"/><circle cx="27.5" cy="13.5" r="2.5"/><path d="M19 13 l8 8"/></g></symbol>
+  <symbol id="i-garanti" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="17" height="14" rx="2"/><path d="M7 21h6"/><path d="M21 5 A 9 9 0 0 1 30 14"/><path d="M21 9 A 5 5 0 0 1 26 14"/></g><circle cx="21.5" cy="13.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-support" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="11" height="19" rx="2"/><rect x="17" y="10" width="11" height="19" rx="2"/><circle cx="9.5" cy="12" r="2.4"/><path d="M6 19c1-3 6-3 7 0"/><path d="M20 16h5 M20 19h5 M20 22h3"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 12 A 12 12 0 1 1 22 5.5"/><path d="M10 15 l5 5 L28 6"/></g></symbol>
+  <symbol id="i-at" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="16" cy="16" r="5"/><path d="M21 12 v6 a3 3 0 0 0 6 0 v-2 a11 11 0 1 0 -4.5 8.9"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="5" ry="11"/><path d="M5 16h22 M7 10h18 M7 22h18"/></g></symbol>
+  <symbol id="i-atglobe" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="3.4"/><path d="M15.4 10.5 v4 a2 2 0 0 0 4 0 v-1.5 a7.5 7.5 0 1 0 -3 6"/><circle cx="23" cy="22" r="6.5"/><ellipse cx="23" cy="22" rx="2.8" ry="6.5"/><path d="M16.5 22h13"/></g></symbol>
+  <symbol id="i-block" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="9" r="5"/><path d="M17 9h6"/><path d="M3 21h5l6 2h6a2 2 0 0 0 0-4h-5"/><path d="M3 27h5l8 1 11-6a2 2 0 0 0-2-3.5l-5 2.5"/></g></symbol>
+  <symbol id="i-mobile" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="10" y="3" width="12" height="26" rx="2.5"/><path d="M14 25h4"/></g></symbol>
+  <symbol id="i-shop" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 12 L7 5 H25 L27 12"/><path d="M5 12 a3.5 3.5 0 0 0 7 0 a3.5 3.5 0 0 0 7 0 a3.5 3.5 0 0 0 8 0"/><path d="M7 15 V27 H25 V15"/><rect x="13" y="19" width="6" height="8"/></g></symbol>
+  <symbol id="i-people" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="12" height="16" rx="2"/><rect x="17" y="11" width="12" height="16" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 18c1-3 6-3 7 0"/><circle cx="23" cy="17" r="2.3"/><path d="M19.5 24c1-3 6-3 7 0"/></g></symbol>
+  <symbol id="i-bulb" viewBox="0 0 40 50"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 30 a11 11 0 1 1 14 0 v5 h-14 z"/><path d="M14 39h12 M16 43h8"/><path d="M20 26 v-6 l-3-3 M20 20 l3-3"/><path d="M4 18h-3 M36 18h3 M8 6 l-2-2 M32 6 l2-2 M20 3v-3"/></g><path d="M18 22 l4 0 -2 4z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 40 40"><path d="M15 3h10v12h12v10H25v12H15V25H3V15h12z" fill="#fff" stroke="#9ca1aa" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="mascot" viewBox="0 0 60 60"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="28" r="17"/><circle cx="24" cy="27" r="8"/><path d="M11 30 a13 13 0 0 1 26 0"/><rect x="9" y="27" width="5" height="8" rx="2"/><path d="M14 35 q2 6 9 6"/><path d="M13 47 q11 -6 22 0"/><path d="M40 13 l10 -6 v16 z"/><path d="M53 10 l4 -2 M54 15 h4 M53 20 l4 2"/></g><path d="M20 26 l4 4 4-4" fill="currentColor"/></symbol>
+
+  <!-- Matériel (illustrations) -->
+  <symbol id="dev-tower" viewBox="0 0 40 100"><ellipse cx="20" cy="96.5" rx="16" ry="2.6" fill="#000" opacity=".18"/><rect x="6" y="3" width="28" height="91" rx="9" fill="url(#gDark)"/><rect x="18" y="13" width="3.5" height="9" rx="1.7" fill="#aeb5be"/></symbol>
+  <symbol id="dev-tower2" viewBox="0 0 46 100"><ellipse cx="23" cy="96.5" rx="18" ry="2.6" fill="#000" opacity=".18"/><path d="M7 12 Q7 3 16 3 H30 Q39 3 39 12 V94 H7 Z" fill="url(#gDark)"/><rect x="20.5" y="10" width="5" height="12" rx="2.5" fill="#8d949d"/></symbol>
+  <symbol id="dev-nina" viewBox="0 0 50 100"><ellipse cx="25" cy="96.5" rx="20" ry="2.6" fill="#000" opacity=".18"/><rect x="5" y="3" width="40" height="91" rx="6" fill="url(#gDark)"/><circle cx="25" cy="66" r="6" fill="none" stroke="#9aa2ab" stroke-width="1.6"/><rect x="23" y="12" width="4" height="7" rx="2" fill="#9aa2ab"/></symbol>
+  <symbol id="dev-flat" viewBox="0 0 130 46"><ellipse cx="65" cy="42" rx="58" ry="3" fill="#000" opacity=".15"/><path d="M12 14 L118 14 L126 22 L4 22 Z" fill="#f6f7f8" stroke="#bfc4ca"/><rect x="4" y="22" width="122" height="16" rx="2" fill="url(#gWhite)" stroke="#bfc4ca"/><g fill="#9aa1a9"><circle cx="20" cy="30" r="1.2"/><circle cx="26" cy="30" r="1.2"/><circle cx="32" cy="30" r="1.2"/></g></symbol>
+  <symbol id="dev-ultym" viewBox="0 0 100 100"><defs><clipPath id="cU"><rect x="6" y="6" width="88" height="88" rx="28"/></clipPath></defs><ellipse cx="50" cy="97" rx="38" ry="2.6" fill="#000" opacity=".18"/><rect x="6" y="6" width="88" height="88" rx="28" fill="url(#gDarkV)"/><g clip-path="url(#cU)" fill="none" stroke="#454b54" stroke-width="2"><circle cx="64" cy="40" r="10"/><circle cx="64" cy="40" r="18"/><circle cx="64" cy="40" r="26"/><circle cx="64" cy="40" r="34"/><circle cx="64" cy="40" r="42"/><circle cx="64" cy="40" r="50"/></g><circle cx="46" cy="52" r="5" fill="#e9ebee"/><circle cx="46" cy="52" r="2" fill="#23272d"/></symbol>
+  <symbol id="dev-ultymrep" viewBox="0 0 100 100"><ellipse cx="50" cy="97" rx="34" ry="2.6" fill="#000" opacity=".18"/><circle cx="50" cy="50" r="44" fill="#1d2025"/><g fill="none" stroke="#e8eaed" stroke-width="3.2"><path d="M50 8 C 80 20, 86 52, 60 62"/><path d="M92 50 C 80 80, 48 86, 38 60"/><path d="M50 92 C 20 80, 14 48, 40 38"/><path d="M8 50 C 20 20, 52 14, 62 40"/></g><circle cx="50" cy="50" r="7" fill="#1d2025" stroke="#e8eaed" stroke-width="2"/></symbol>
+  <symbol id="dev-decoder" viewBox="0 0 120 40"><ellipse cx="60" cy="37" rx="54" ry="2.4" fill="#000" opacity=".18"/><path d="M12 12 L108 12 Q116 12 116 20 L116 28 Q116 34 108 34 L12 34 Q4 34 4 28 L4 20 Q4 12 12 12 Z" fill="#26292e"/><path d="M12 12 L108 12 Q115 12 116 19 L4 19 Q5 12 12 12 Z" fill="#454a52"/><circle cx="100" cy="27" r="1.3" fill="#b8bec6"/></symbol>
+  <symbol id="dev-decoder2" viewBox="0 0 120 50"><ellipse cx="60" cy="46" rx="52" ry="2.4" fill="#000" opacity=".18"/><rect x="6" y="10" width="108" height="34" rx="12" fill="url(#gDarkV)"/><rect x="10" y="12" width="100" height="14" rx="7" fill="url(#pMesh)" opacity=".9"/><circle cx="60" cy="36" r="2" fill="#c4c9cf"/></symbol>
+  <symbol id="dev-cube" viewBox="0 0 100 100"><ellipse cx="50" cy="97" rx="40" ry="2.6" fill="#000" opacity=".18"/><rect x="8" y="5" width="84" height="88" rx="10" fill="#1c1f24"/><rect x="12" y="9" width="76" height="62" rx="7" fill="url(#pMesh)"/><rect x="8" y="73" width="84" height="20" rx="0" fill="#2a2f36"/><path d="M8 73 H92 V83 Q92 93 82 93 H18 Q8 93 8 83 Z" fill="#2a2f36"/><circle cx="50" cy="83" r="3.2" fill="#e8eaed"/></symbol>
+  <symbol id="dev-4g" viewBox="0 0 60 100"><ellipse cx="30" cy="96.5" rx="22" ry="2.6" fill="#000" opacity=".15"/><rect x="9" y="7" width="42" height="87" rx="15" fill="url(#gWhite)" stroke="#c6cad0" stroke-width="1.2"/><ellipse cx="30" cy="14" rx="18" ry="5" fill="#e9ebee" stroke="#d2d5da"/><g fill="#c9cdd3"><circle cx="22" cy="26" r="1"/><circle cx="27" cy="26" r="1"/><circle cx="32" cy="26" r="1"/><circle cx="37" cy="26" r="1"/><circle cx="24.5" cy="30" r="1"/><circle cx="29.5" cy="30" r="1"/><circle cx="34.5" cy="30" r="1"/></g></symbol>
+  <symbol id="dev-rep" viewBox="0 0 26 100"><ellipse cx="13" cy="97" rx="10" ry="2" fill="#000" opacity=".18"/><rect x="5" y="4" width="16" height="91" rx="8" fill="#24282d"/><path d="M5 12 a8 8 0 0 1 16 0 v6 h-16 z" fill="#e7e9ec"/></symbol>
+  <symbol id="dev-remote" viewBox="0 0 30 124"><rect x="4" y="2" width="22" height="120" rx="11" fill="#f2f3f5" stroke="#bfc3c9"/><circle cx="15" cy="22" r="6" fill="none" stroke="#8a9099" stroke-width="1.5"/><circle cx="15" cy="22" r="2" fill="#8a9099"/><g fill="#8a9099"><circle cx="10" cy="40" r="1.6"/><circle cx="15" cy="40" r="1.6"/><circle cx="20" cy="40" r="1.6"/><circle cx="10" cy="48" r="1.6"/><circle cx="15" cy="48" r="1.6"/><circle cx="20" cy="48" r="1.6"/><rect x="11" y="60" width="8" height="18" rx="4"/></g></symbol>
+  <symbol id="dev-key" viewBox="0 0 70 30"><rect x="18" y="5" width="46" height="20" rx="7" fill="#26292e"/><rect x="4" y="10" width="16" height="10" rx="1.5" fill="#a3aab2"/><circle cx="54" cy="15" r="2.2" fill="#d8dce0"/></symbol>
+</defs>
+</svg>
+
+<!-- ======================= PAGE 1 — COUVERTURE ======================= -->
+<section class="page cover">
+  <svg class="art" viewBox="0 0 1122 793" preserveAspectRatio="none">
+    <path d="M0 104 H1064 L1094 130 V482 H0 Z" fill="url(#pPetals)"/>
+    <rect x="0" y="482" width="1094" height="248" fill="url(#pChev)"/>
+  </svg>
+  <div class="title"><div class="t1">BOX FTTH/XG BOX</div><div class="sep"></div><div class="t2">BOX PREMIUM ET SERIES<br>SPECIALES</div></div>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 1/9</div>
+</section>
+
+<!-- ======================= PAGE 2 — TABLEAU BOX ======================= -->
+<section class="page p2">
+  <div class="stag">S - 2026</div>
+  <table class="cmp">
+    <colgroup><col style="width:46px"><col style="width:117px"><col style="width:137px"><col style="width:206px"><col style="width:110px"><col style="width:104px"><col style="width:102px"><col style="width:126px"><col style="width:116px"></colgroup>
+    <tr>
+      <td class="lbl"></td>
+      <th class="hm">Bbox fit</th>
+      <th class="hm">Bbox must</th>
+      <th class="hm">Bbox ultym</th>
+      <th class="hs"><div class="tlv">TLV entrante</div>Lena<br>Série Spéciale<br>2P - WiFi 7</th>
+      <th class="hs">Titicaca<br>Série Client<br>WiFi 6 - B&amp;YOU</th>
+      <th class="hs">Jeannie Longo<br>Série Spéciale<br>WiFi 5</th>
+      <th class="hs">Nina Sprint<br>Série Spéciale<br>WiFi 6E</th>
+      <th class="hs">Bbox Rentrée<br><span style="font-size:7.5px;font-weight:400;opacity:.75">Remplacement de Bbox BF</span></th>
+    </tr>
+    <tr>
+      <td class="lbl"><svg class="ic"><use href="#i-gauge"/></svg></td>
+      <td><div class="spd"><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">6</text></svg><div class="rates">↓1 Gb/s<br>↑700 Mb/s</div><svg class="dev" viewBox="0 0 40 100" style="height:48px;width:20px"><use href="#dev-tower"/></svg></div></td>
+      <td><div class="spd"><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg><div class="rates">↓2 Gb/s ↑900 Mb/s<em>bi-bande · 1 répéteur inclus si besoin</em></div><svg class="dev" viewBox="0 0 46 100" style="height:50px;width:23px"><use href="#dev-tower2"/></svg></div></td>
+      <td><div class="spd"><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg><div class="rates">↓8 Gb/s ↑ 8 Gb/s<em>tri-bande · jusqu'à 2 répéteurs inclus si besoin</em></div><svg class="dev" viewBox="0 0 100 100" style="height:40px;width:40px"><use href="#dev-ultym"/></svg><svg class="dev" viewBox="0 0 100 100" style="height:34px;width:34px"><use href="#dev-ultymrep"/></svg></div></td>
+      <td><div class="spd"><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg><div class="rates">↓1 Gb/s<br>↑700 Mb</div><svg class="dev" viewBox="0 0 40 100" style="height:46px;width:19px"><use href="#dev-tower"/></svg></div></td>
+      <td><div class="spd"><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">6</text></svg><div class="rates">↓2 Gb/s<br>↑900 Mb/s</div><svg class="dev" viewBox="0 0 40 100" style="height:46px;width:19px"><use href="#dev-tower"/></svg></div></td>
+      <td><div class="spd" style="flex-wrap:wrap;gap:1px"><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">5</text></svg><svg class="dev" viewBox="0 0 130 46" style="height:18px;width:52px"><use href="#dev-flat"/></svg><div class="rates">↓1 Gb/s ↑700 Mb/s</div></div></td>
+      <td><div class="spd"><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="9" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="13.5" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">6E</text></svg><div class="rates">↓1 Gb/s<br>↑700 Mb/s</div><svg class="dev" viewBox="0 0 50 100" style="height:48px;width:24px"><use href="#dev-nina"/></svg></div></td>
+      <td><div class="spd"><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">6</text></svg><div class="rates">↓1 Gb/s<br>↑700 Mb/s</div><svg class="dev" viewBox="0 0 40 100" style="height:46px;width:19px"><use href="#dev-tower"/></svg></div></td>
+    </tr>
+    <tr>
+      <td class="lbl"><svg class="ic"><use href="#i-phone"/></svg></td>
+      <td>Appels illimités vers les <b>fixes</b> en France et + de 110 pays</td>
+      <td>Appels illimités vers les <b>fixes et mobiles</b> en France, et vers les <b>fixes</b> de + de 110 pays</td>
+      <td>Appels illimités vers les <b>fixes et mobiles</b> en France/ Europe / Suisse, et vers les <b>fixes</b> de + de 110 pays</td>
+      <td>Appels illimités vers les <b>fixes</b> en France et + de 110 pays</td>
+      <td>Appels illimités vers les <b>fixes</b> en France et + de 110 pays</td>
+      <td>Appels illimités vers les <b>fixes</b> en France et + de 110 pays</td>
+      <td>Appels illimités vers les <b>fixes</b> en France et + de 110 pays</td>
+      <td>Appels illimités vers les <b>fixes</b> en France et + de 110 pays</td>
+    </tr>
+    <tr>
+      <td class="lbl" rowspan="2"><svg class="ic"><use href="#i-tv"/></svg></td>
+      <td rowspan="2"><div class="tvc" style="font-size:9.5px">Accès à<br><span class="btv" style="font-size:15px">b.tv</span><b style="font-size:13px">1 écran</b></div></td>
+      <td><div class="tvc"><b>+ de 180 chaînes incluses</b>Avec décodeur 4K<span class="s">Avec Bbox Smart TV : avec B.tv+ (180 chaînes)<br>Avec Bbox Gaming : avec décodeur 4K</span><svg class="dec" viewBox="0 0 120 40"><use href="#dev-decoder"/></svg></div></td>
+      <td><div class="tvc" style="flex-direction:row;gap:6px"><div style="text-align:left"><b>+ de 180 chaînes incluses</b> sur 2 écrans<br>Avec <b>décodeur b.tv et b.tv+</b><br><span class="s">Avec Bbox Smart TV : avec b.tv+<br>Avec Bbox Gaming : avec décodeur b.tv</span><br><span class="btv" style="font-size:12px">b.tv</span> <span style="font-size:6.5px">multi-écrans avec décodeur</span> · <span class="btv">b.tv</span> <b>Inclus</b> dans l'offre avec décodeur</div><svg class="dec" viewBox="0 0 120 50" style="width:58px;height:26px;flex:none"><use href="#dev-decoder2"/></svg></div></td>
+      <td rowspan="2" class="blank"></td>
+      <td rowspan="2"><div class="tvc">Box TV 4K<br><b>+ de 180 chaînes</b><svg class="dec" viewBox="0 0 120 40"><use href="#dev-decoder"/></svg></div></td>
+      <td rowspan="2"><div class="tvc">Box TV 4K<br><b>+ de 180 chaînes</b><svg class="dec" viewBox="0 0 120 40"><use href="#dev-decoder"/></svg></div></td>
+      <td rowspan="2"><div class="tvc">Box TV 4K HDR<br><b>+ de 180 chaînes</b><svg class="dec" viewBox="0 0 120 50" style="height:26px"><use href="#dev-decoder2"/></svg></div></td>
+      <td rowspan="2"><div class="tvc">Box TV 4K<br><b>+ de 180 chaînes</b><svg class="dec" viewBox="0 0 120 40"><use href="#dev-decoder"/></svg></div></td>
+    </tr>
+    <tr><td colspan="2" style="font-size:9px;height:16px">Disponible en version sans décodeur avec l'application</td></tr>
+    <tr>
+      <td class="lbl"><svg class="ic"><use href="#i-install"/></svg></td>
+      <td>Installation fibre<br>et Bbox clé en main</td><td>Installation fibre<br>et Bbox clé en main</td><td>Installation fibre<br>et Bbox 100% accompagnée</td>
+      <td>Installation fibre<br>et Bbox clé en main</td><td>Installation fibre<br>et Bbox clé en main</td><td>Installation fibre<br>et Bbox clé en main</td><td>Installation fibre<br>et Bbox clé en main</td><td>Installation fibre<br>et Bbox clé en main</td>
+    </tr>
+    <tr>
+      <td class="lbl"><svg class="ic"><use href="#i-garanti"/></svg></td>
+      <td>Internet garanti<br><i>(acq. et en cas de panne)</i></td><td>Internet garanti<br><i>(acq. et en cas de panne)</i></td>
+      <td><div style="display:flex;align-items:center;text-align:left"><span class="wgar"><span>WIFI ▸<br>garanti</span></span><span>La solution de continuité de service sans coupure <span style="font-size:7px">(internet garanti, prise de relais en cas de panne et accès internet en mobilité)</span></span></div></td>
+      <td>Internet garanti<br><i>(acq. et en cas de panne)</i></td><td>Internet garanti<br><i>(acq. et en cas de panne)</i></td><td>Internet garanti<br><i>(acq. et en cas de panne)</i></td><td>Internet garanti<br><i>(acq. et en cas de panne)</i></td><td>Internet garanti<br><i>(acq. et en cas de panne)</i></td>
+    </tr>
+    <tr>
+      <td class="lbl"><svg class="ic"><use href="#i-support"/></svg></td>
+      <td>Via l'application et au téléphone</td><td>Via l'application et au téléphone</td><td>Via l'application et au téléphone</td><td>Via l'application et au téléphone</td><td>Via l'application et au téléphone</td><td>Via l'application et au téléphone</td><td>Via l'application et au téléphone</td><td>Via l'application et au téléphone</td>
+    </tr>
+    <tr>
+      <td class="lbl"><small>Accès aux<br>BiG avantages</small></td>
+      <td><svg class="chk"><use href="#i-check"/></svg></td><td><svg class="chk"><use href="#i-check"/></svg></td><td><svg class="chk"><use href="#i-check"/></svg></td><td><svg class="chk"><use href="#i-check"/></svg></td><td><svg class="chk"><use href="#i-check"/></svg></td><td><svg class="chk"><use href="#i-check"/></svg></td><td><svg class="chk"><use href="#i-check"/></svg></td><td><svg class="chk"><use href="#i-check"/></svg></td>
+    </tr>
+    <tr>
+      <td class="lbl" rowspan="2"><small>ODR</small></td>
+      <td class="ban" colspan="8">Prolongation jusqu'au 31/01/2027 : remboursement des frais de résiliation de l'ancien opérateur jusqu'à 100€ AVEC condition de portabilité</td>
+    </tr>
+    <tr><td class="ban" colspan="8">Remboursement des 48€ de frais de mise en service AVEC condition de portabilité</td></tr>
+    <tr>
+      <td class="lbl"><small>Prix<br>prospect</small></td>
+      <td class="pr">30,99€ pdt 12 mois puis 37,99€/mois</td>
+      <td class="pr">Bbox : 36,99€ pdt 12 mois puis 43,99€/mois<br>High Tech : 44,99€ pdt 12 mois puis 51,99€/mois</td>
+      <td class="pr">Bbox : 45,99€ pdt 12 mois puis 52,99€/mois<br>High Tech : 53,99€ pdt 12 mois puis 60,99€/mois</td>
+      <td class="pr" rowspan="2" style="font-size:10.5px">29,99€/mois<i>Acquisition uniquement</i></td>
+      <td class="pr" rowspan="2" style="font-size:10.5px">29,99€/mois<i>Acquisition uniquement</i></td>
+      <td class="pr" rowspan="2" style="font-size:10.5px">27,99€/mois<i>Acquisition uniquement</i></td>
+      <td class="pr">29,99€/mois pdt 12 mois puis 36,99€/mois<i>Acquisition uniquement</i></td>
+      <td class="pr">28,99€/mois pdt 12 mois puis 35,99€/mois<i>Acquisition uniquement</i></td>
+    </tr>
+    <tr>
+      <td class="lbl"><small>Prix Bbox<br>avec BiG</small></td>
+      <td class="pr" style="font-size:11px">30,99€</td>
+      <td class="pr" style="font-size:10.5px">Bbox : 36,99€<br>High Tech : 44,99€</td>
+      <td class="pr" style="font-size:10.5px">Bbox : 45,99€<br>High Tech : 53,99€</td>
+      <td class="pr">29,99€/mois<i>Acquisition uniquement</i></td>
+      <td class="pr">28,99€/mois<i>Acquisition uniquement</i></td>
+    </tr>
+    <tr>
+      <td class="lbl"><small>Engagement</small></td>
+      <td class="eng">Engagement 12 mois</td>
+      <td class="eng">Bbox : engagement 12 mois<br>High Tech : engagement 24 mois</td>
+      <td class="eng">Bbox : engagement 12 mois<br>High Tech : engagement 24 mois</td>
+      <td class="eng">Engagement 12 mois</td><td class="eng">Engagement 12 mois</td><td class="eng">Engagement 12 mois</td><td class="eng">Engagement 12 mois</td><td class="eng">Engagement 12 mois</td>
+    </tr>
+  </table>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 2/9</div>
+</section>
+
+<!-- ======================= PAGE 3 — BBOX RENTRÉE ======================= -->
+<section class="page p3">
+  <div class="actu">
+    <div class="logo"><svg viewBox="0 0 60 60"><use href="#mascot"/></svg><div class="name">L'actu Co<span class="wk">S - 2026</span></div></div>
+    <div class="pills"><span>ACTUS</span><i></i><span class="alt">FIXE</span><i></i><span>MOBILE</span></div>
+  </div>
+  <div class="interne">INTERNE</div>
+  <div class="card">
+    <div class="hd">Bbox rentrée</div>
+    <div class="row b"><span class="ri"><span class="big-logo" style="font-size:17px">B<span class="dot">.</span>iG</span></span>28,99 €</div>
+    <div class="row b">28,99€ pdt 12mois puis 35,99€</div>
+    <div class="row eng">Engagement 12m</div>
+    <div class="row"><span class="ri"><svg class="ic" viewBox="0 0 42 42" style="width:24px;height:24px"><use href="#wifi-arcs"/></svg></span>Polymèle – WiFi 6</div>
+    <div class="row b">↓1 Gb/s - ↑700 Mb/s</div>
+    <div class="row tall"><span class="ri"><svg class="ic"><use href="#i-phone"/></svg></span>appels ill. vers les fixes de France + 110 pays</div>
+    <div class="row"><span class="ri"><svg class="ic"><use href="#i-tv"/></svg></span>Brooklyn – 4K</div>
+    <div class="row b"><span class="ri"><svg class="ic"><use href="#i-shop"/></svg></span>TLV</div>
+  </div>
+  <div class="devs"><svg viewBox="0 0 40 100" style="width:34px;height:86px"><use href="#dev-tower"/></svg><svg viewBox="0 0 120 40" style="width:60px;height:22px;margin-left:-4px"><use href="#dev-decoder"/></svg></div>
+  <div class="promo">
+    <svg class="sky" viewBox="0 0 556 305" preserveAspectRatio="none">
+      <rect width="556" height="305" fill="url(#pStars)"/>
+      <circle cx="350" cy="250" r="150" fill="url(#gPlanet)" opacity=".85"/>
+      <circle cx="520" cy="330" r="120" fill="url(#gPlanet)" opacity=".7"/>
+      <circle cx="350" cy="250" r="150" fill="url(#pStars)" opacity=".5"/>
+    </svg>
+    <h3>SS Bbox rentrée en BTL en TLV</h3>
+    <svg viewBox="0 0 40 100" style="position:absolute;left:30px;top:70px;width:46px;height:118px"><use href="#dev-tower"/></svg>
+    <svg viewBox="0 0 120 40" style="position:absolute;left:48px;top:160px;width:66px;height:24px"><use href="#dev-decoder"/></svg>
+    <svg viewBox="0 0 42 42" style="position:absolute;left:80px;top:66px;width:30px;height:30px;color:#fff"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#15171c" stroke="#fff" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text></svg>
+    <div class="pbox"><span class="n">28</span> <span class="c">€99<small>/mois</small></span><div class="l1">Pendant 12 mois puis 35,99€</div><div class="l2">Acquisition uniquement</div></div>
+    <div class="rates">↓ 1 Gb/s &nbsp;↑ &nbsp;700 Mb/s</div>
+    <div class="donor"><b>Offre donneuse</b> <span class="big-logo" style="font-size:16px">B<span class="dot">.</span>iG</span><br>permet de bénéficier des remises sur le mobile</div>
+  </div>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 3/9</div>
+</section>
+
+<!-- ======================= PAGE 4 — ULTYM / MUST / FIT ======================= -->
+<section class="page p4">
+  <div class="cards">
+    <div class="col">
+      <div class="bcard">
+        <h2>Bbox ultym</h2>
+        <div class="top">
+          <svg class="dev" viewBox="0 0 100 100" style="width:96px;height:96px"><use href="#dev-ultym"/></svg>
+          <div class="specs">
+            <div class="wfl"><svg viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg>tri-bande</div>
+            <div class="b">↓↑ 8 Gb/s</div>
+            <div>2 Répéteurs wifi 7 XT inclus</div>
+            <div>Internet garanti inclus</div>
+          </div>
+        </div>
+        <p class="calls">Appels illimités vers les <b>fixes et mobiles</b> en France / Europe / Suisse, et vers les <b>fixes</b> de plus de 110 pays</p>
+        <div class="newpill"><span class="new l">New</span>Décodeur b.tv <svg viewBox="0 0 120 50" style="width:84px;height:36px"><use href="#dev-decoder2"/></svg></div>
+        <div class="btvl"><div class="btvb"><span class="btv">b.tv</span><span>multi-écrans</span><span>avec décodeur</span></div><span>Inclus dans l'offre<br>avec décodeur</span><span class="new">New</span></div>
+        <div class="prices">
+          <div class="pl">Prix client <span class="big-logo">B<span class="dot">.</span>iG</span><br><span class="pz"><b>45</b><span>€99<small>/mois</small></span></span></div>
+          <div class="pl">Prix client<br><span class="pz"><b>45</b><span>€99<small>/mois</small></span></span><em>pendant 12 mois</em><div class="after">Puis 52,99€/mois</div></div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="fr">Installation fibre<br>et Bbox 100% accompagnée</div>
+        <div class="fr" style="justify-content:flex-start;text-align:left"><span class="wgar"><span>WIFI ▸<br>garanti</span></span><span style="font-size:8px">La solution de continuité de service sans coupure (internet garanti, prise de relais en cas de panne et accès internet en mobilité).</span></div>
+        <div class="fr">Via l'application et au téléphone</div>
+        <div class="fr"><svg class="chk"><use href="#i-check"/></svg></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="bcard">
+        <h2>Bbox must</h2>
+        <div class="top">
+          <svg class="dev" viewBox="0 0 46 100" style="width:46px;height:100px"><use href="#dev-tower2"/></svg>
+          <div class="specs">
+            <div class="wfl"><svg viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg>Bi-bande</div>
+            <div class="b">↓2 Gb/s ↑900 Mb/s</div>
+            <div>Répéteur wifi 7 inclus</div>
+            <div>Internet garanti sur demande</div>
+          </div>
+        </div>
+        <p class="calls">Appels illimités vers les fixes et mobiles en France, et vers les fixes de plus de 110 pays</p>
+        <div class="dec4k">Décodeur 4K <svg viewBox="0 0 120 40" style="width:92px;height:30px"><use href="#dev-decoder"/></svg></div>
+        <div class="btvl"><div class="btvb"><span class="btv">b.tv</span><span>multi-écrans</span><span>avec décodeur</span></div><span>Disponible en option</span><span class="new">New</span></div>
+        <div class="prices">
+          <div class="pl">Prix client <span class="big-logo">B<span class="dot">.</span>iG</span><br><span class="pz"><b>36</b><span>€99<small>/mois</small></span></span></div>
+          <div class="pl">Prix client<br><span class="pz"><b>36</b><span>€99<small>/mois</small></span></span><em>pendant 12 mois</em><div class="after">Puis 43,99€/mois</div></div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="fr"><svg class="ic"><use href="#i-install"/></svg>Installation fibre<br>et Bbox clé en main</div>
+        <div class="fr"><svg class="ic"><use href="#i-garanti"/></svg>Internet garanti<br><i>(acq. et en cas de panne)</i></div>
+        <div class="fr"><svg class="ic"><use href="#i-people"/></svg><span class="lbl2">Accès aux BiG avantages</span>Via l'application et au<br>téléphone</div>
+        <div class="fr"><svg class="chk"><use href="#i-check"/></svg></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="bcard">
+        <h2>Bbox fit</h2>
+        <div class="top">
+          <svg class="dev" viewBox="0 0 40 100" style="width:40px;height:100px"><use href="#dev-tower"/></svg>
+          <div class="specs">
+            <div class="wfl"><svg viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">6</text></svg></div>
+            <div>Répéteur en option</div>
+            <div>Internet garanti sur demande</div>
+          </div>
+        </div>
+        <p class="calls">Appels illimités vers les fixes en France et plus de 110 pays</p>
+        <div class="newpill" style="margin-top:22px"><span class="new r">New</span>Accès à b.tv sur 1 écran</div>
+        <div class="btvl" style="margin-top:14px"><div class="btvb"><span class="btv">b.tv</span><span>multi-écrans</span><span class="inv">sans</span><span>décodeur</span></div><span>Disponible en option</span><span class="new">New</span></div>
+        <div class="prices">
+          <div class="pl">Prix client <span class="big-logo">B<span class="dot">.</span>iG</span><br><span class="pz"><b>30</b><span>€99<small>/mois</small></span></span></div>
+          <div class="pl">Prix client<br><span class="pz"><b>30</b><span>€99<small>/mois</small></span></span><em>pendant 12 mois</em><div class="after">Puis 37,99€/mois</div></div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="fr"><svg class="ic"><use href="#i-install"/></svg>Installation fibre<br>et Bbox clé en main</div>
+        <div class="fr"><svg class="ic"><use href="#i-garanti"/></svg>Internet garanti<br><i>(acq. et en cas de panne)</i></div>
+        <div class="fr"><svg class="ic"><use href="#i-people"/></svg><span class="lbl2">Accès aux BiG avantages</span>Via l'application et au<br>téléphone</div>
+        <div class="fr"><svg class="chk"><use href="#i-check"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 4/9</div>
+</section>
+
+<!-- ======================= PAGE 5 — ONE ======================= -->
+<section class="page p5">
+  <div class="swoosh"></div>
+  <div class="wk5">S47-2026</div>
+  <div class="rule" style="left:262px;width:110px"></div><div class="rule" style="left:398px;width:90px"></div><div class="rule" style="left:512px;width:90px"></div><div class="rule" style="left:626px;width:90px"></div><div class="rule" style="left:740px;width:90px"></div><div class="rule" style="left:854px;width:90px"></div><div class="rule" style="left:968px;width:80px"></div>
+  <h1><span class="one">One</span> : le 1<sup>er</sup> pack pensé pour la vie en solo</h1>
+  <div class="frame">
+    <div class="fh">One, c'est quoi ?</div>
+    <div class="intro">Un pack fixe + mobile avec des offres <b>déjà connues chez Bouygues Telecom</b>, les plus adaptées à la cible des solos !</div>
+    <div class="offer" style="left:14px">
+      <h4>Bbox must One</h4>
+      <div class="mir">Miroir de Bbox must catalogue</div>
+      <svg viewBox="0 0 46 100" style="position:absolute;left:14px;top:52px;width:30px;height:66px"><use href="#dev-tower2"/></svg>
+      <svg viewBox="0 0 120 40" style="position:absolute;left:34px;top:100px;width:40px;height:15px"><use href="#dev-decoder"/></svg>
+      <svg viewBox="0 0 42 42" style="position:absolute;left:46px;top:56px;width:24px;height:24px;color:#2c3039"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg>
+      <ul style="margin-left:80px">
+        <li><b>↓2 Gb/s ↑900 Mb/s</b></li>
+        <li><b>WiFi 7</b></li>
+        <li><b>1 répéteur WiFi 7 inclus</b></li>
+        <li><span><b>Décodeur 4K</b> ou accès à la TV <b>via l'appli b.tv</b></span></li>
+        <li><span><b>Appels illimités</b> vers fixes et mobiles en France et vers fixes + de 110 pays</span></li>
+      </ul>
+      <div class="eng">Eng. 12 mois</div>
+    </div>
+    <svg class="plus" viewBox="0 0 40 40"><use href="#i-plus"/></svg>
+    <div class="offer" style="left:394px">
+      <h4>Forfait Mega One</h4>
+      <div class="mir">Miroir du Forfait Mega catalogue</div>
+      <ul>
+        <li><span><b>250 Go</b> FR / EUR / DOM / Suisse</span></li>
+        <li><span><b>40 Go</b> dans + de 160 destinations dont Maroc, Etats-Unis, Turquie, Canada, Tunisie, …</span></li>
+        <li><span><b>Appels, SMS, MMS illimités</b> depuis/vers France métro., Europe, DOM, Suisse</span></li>
+        <li><span><b>Appels illimités</b> vers les fixes de 120 destinations</span></li>
+      </ul>
+      <div class="eng">FSM (sans eng.)</div>
+    </div>
+    <div class="magento">La souscription du pack One doit se faire uniquement via panier mixte dans le parcours Magento</div>
+    <div class="bigp"><b>54</b><span>€99<small>/mois</small></span></div>
+    <svg class="pl1" viewBox="0 0 40 40"><use href="#i-plus"/></svg>
+    <div class="excl">un contenu exclusif inclus</div>
+    <div class="exn">&gt; <b>Souscription en automatique lors</b> la souscription au pack<br>&gt; <b>Activation par le client</b> en vie client, sur son espace client</div>
+    <div class="eq"></div>
+    <div class="defi">Un prix défiant toute concurrence</div>
+    <div class="plein">Le plein d'économies par mois !</div>
+    <div class="nonbig">Non donneur<br>Non receveur BiG</div>
+  </div>
+  <svg class="tip" viewBox="0 0 40 50"><use href="#i-bulb"/></svg>
+  <div class="panel l">
+    <div class="ph">En parler aux clients</div>
+    <h5>Comment présenter One ?</h5>
+    <q>Un pack fixe + mobile spécialement conçu pour les personnes vivant seules qui réunit le meilleur de nos offres Bbox must et Mega : <b>simple, complet et avantageux.</b></q>
+    <div class="conf">Prix et contenu inclus : levée de confidentialité le 09/11</div>
+  </div>
+  <div class="panel r">
+    <div class="ph">Dans les outils vendeurs</div>
+    <div class="pi">Offres affichées dans leurs <b style="color:#2a2e38">environnements respectifs</b>, <b>à souscrire via panier mixte</b></div>
+    <div class="tools">
+      <div class="tc"><div class="tt"><svg viewBox="0 0 32 32"><use href="#i-mobile"/></svg>Mobile</div><ul><li><b>Catalogue</b> des offres mobile</li><li><b>Libellé :</b> Mega One 250Go 5G Sim Seule</li></ul></div>
+      <div class="tc"><div class="tt"><svg viewBox="0 0 26 100"><use href="#dev-rep"/></svg>Fixe</div><ul><li><b>Catégorie « Offre spéciale »</b> des offres Bbox</li><li><b>Libellé :</b><br>&gt; Bbox must One (FTTH) : Internet – TV – Téléphonie<br>&gt; Bbox must One Wi-Fi 7 (FTTH) : Internet – TV via appli b.tv – Téléphonie</li></ul></div>
+    </div>
+  </div>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 5/9</div>
+</section>
+
+<!-- ======================= PAGE 6 — xGBOX ======================= -->
+<section class="page p6">
+  <div class="side">La gamme xGBox<br>à partir du 22/06</div>
+
+  <div class="xg" style="left:216px;width:204px">
+    <div class="h">4G/ 5G box</div>
+    <div class="sh" style="height:262px">
+      <div class="se">Sans engagement</div>
+      <div class="pr"><div class="m">29,99€</div><div class="s">12 mois &nbsp;puis 39,99€</div></div>
+      <div class="imgs">
+        <figure>4G Box<svg class="dev" viewBox="0 0 60 100" style="width:42px"><use href="#dev-4g"/></svg><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">5</text></svg></figure>
+        <figure>5G Box<svg class="dev" viewBox="0 0 100 100" style="width:72px;height:72px"><use href="#dev-cube"/></svg><svg class="wf" viewBox="0 0 42 42" style="right:-18px;bottom:52px"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg></figure>
+      </div>
+      <div class="tagd">La meilleure qualité<br>WiFi pour la 5G Box</div>
+    </div>
+  </div>
+
+  <div class="xg" style="left:462px;width:204px">
+    <div class="h">4G/ 5G box -26ans</div>
+    <div class="sh" style="height:262px">
+      <div class="se">Sans engagement</div>
+      <div class="pr"><div class="m" style="font-size:14px">Promo jusqu'au 04/10</div><div class="m">25,99€</div><div class="s"><i>(retour à 29,99€ dès le 5/10)</i></div></div>
+      <div class="imgs">
+        <figure>4G Box<svg class="dev" viewBox="0 0 60 100" style="width:40px;height:68px"><use href="#dev-4g"/></svg><svg class="wf" viewBox="0 0 42 42"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">5</text></svg></figure>
+        <figure>5G Box<svg class="dev" viewBox="0 0 100 100" style="width:66px;height:66px"><use href="#dev-cube"/></svg><svg class="wf" viewBox="0 0 42 42" style="right:-18px;bottom:46px"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg></figure>
+      </div>
+      <div class="tagd">Moins de 26 ans c'est<br>moins de 26€ !</div>
+    </div>
+  </div>
+
+  <div class="xg" style="left:706px;width:148px;top:228px">
+    <div class="h">5G box avec TV</div>
+    <div class="sh" style="height:272px">
+      <div class="se">Sans engagement</div>
+      <div class="pr"><div class="m">34,99€</div><div class="s"><b>pendant 12 mois<br>puis 44,99€</b></div></div>
+      <div class="imgs" style="position:relative;height:90px">
+        <svg viewBox="0 0 100 100" style="position:absolute;left:28px;top:6px;width:72px;height:72px"><use href="#dev-cube"/></svg>
+        <svg viewBox="0 0 70 30" style="position:absolute;left:8px;top:58px;width:30px;height:13px"><use href="#dev-key"/></svg>
+        <svg viewBox="0 0 30 124" style="position:absolute;left:16px;top:12px;width:12px;height:46px"><use href="#dev-remote"/></svg>
+        <svg viewBox="0 0 42 42" style="position:absolute;left:104px;top:4px;width:24px;height:24px;color:#3a3e48"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg>
+      </div>
+      <div style="text-align:center;font-size:11px;color:#3a3e48"><b>Clé b.tv 29,99€</b><br>+1 répéteur</div>
+      <div class="tagd">Augmentation de la<br>clé b.tv à 29,99€</div>
+    </div>
+  </div>
+
+  <div class="xg" style="left:892px;width:128px;top:222px">
+    <div class="h">Extra Bbox</div>
+    <div class="sh" style="height:186px">
+      <div class="se">Sans engagement</div>
+      <div class="pr"><div class="m">12,99€</div></div>
+      <div class="imgs" style="position:relative;height:80px">
+        <svg viewBox="0 0 100 100" style="position:absolute;left:24px;top:8px;width:66px;height:66px"><use href="#dev-cube"/></svg>
+        <svg viewBox="0 0 42 42" style="position:absolute;left:92px;top:0;width:22px;height:22px;color:#3a3e48"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">6</text></svg>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 6/9</div>
+</section>
+
+<!-- ======================= PAGE 7 — 5G BOX ======================= -->
+<section class="page p7">
+  <div class="pan l">
+    <h3>Première box 5G du marché certifiée WiFi 7</h3>
+    <svg class="cert" viewBox="0 0 70 44"><rect width="70" height="44" rx="3" fill="#1f2228"/><rect x="5" y="5" width="44" height="20" rx="10" fill="#fff"/><text x="27" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1f2228">WiFi</text><text x="58" y="21" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">7</text><text x="35" y="38" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" letter-spacing=".8">CERTIFIÉ</text></svg>
+    <svg class="dev" viewBox="0 0 100 100"><use href="#dev-cube"/></svg>
+    <ul>
+      <li><b>Connexion 5G :</b> 1,1Gbs / 58Mbs</li>
+      <li><b>WiFi 7 certifié</b> jusqu'à 2,5Gbs</li>
+      <li><b>Nouveau :</b> 1ére box 5G avec répéteur WiFi 7 inclus</li>
+      <li><b>Smart Wifi Box :</b> toujours connecté au WiFi de la meilleure des façons (Box ou répéteur, Choix de la bande de fréquence, Canal le plus favorable…)</li>
+      <li><b>Ecoconception : 1ere box 5G avec une certification TUV Green Product</b> box en plastique recyclé et recyclable à plus de 90%</li>
+    </ul>
+  </div>
+  <div class="pan r">
+    <h3>5G box + TV</h3>
+    <div class="sub">Une offre premium // meilleure alternative de la fibre</div>
+    <div class="imgs">
+      <svg viewBox="0 0 30 124" style="width:24px;height:96px;transform:rotate(-14deg)"><use href="#dev-remote"/></svg>
+      <svg viewBox="0 0 100 100" style="width:126px;height:126px"><use href="#dev-cube"/></svg>
+      <svg viewBox="0 0 26 100" style="width:20px;height:76px"><use href="#dev-rep"/></svg>
+    </div>
+    <div class="rep">1 répéteur inclus<br>sur demande</div>
+    <div class="se">Sans engagement</div>
+    <div class="px">44,99€</div>
+    <div class="bot">
+      <svg class="wf" viewBox="0 0 42 42" style="color:#3a3e48"><use href="#wifi-arcs"/><circle cx="31" cy="10" r="8.5" fill="#dfe1e5" stroke="currentColor" stroke-width="2"/><text x="31" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">7</text></svg>
+      <div class="tv"><svg viewBox="0 0 40 26"><rect x="2" y="2" width="36" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 24h12" stroke="currentColor" stroke-width="1.8"/><text x="20" y="14.5" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor">b.tv</text></svg>TV 180 chaînes</div>
+      <div>↓Jusqu'à 1,1Gbit/s<br>↑Jusqu'à 58Mbit/s</div>
+    </div>
+  </div>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 7/9</div>
+</section>
+
+<!-- ======================= PAGE 8 — COUVERTURE MOBILES ======================= -->
+<section class="page cover">
+  <svg class="art" viewBox="0 0 1122 793" preserveAspectRatio="none">
+    <path d="M0 104 H1064 L1094 130 V482 H0 Z" fill="url(#pPetals)"/>
+    <rect x="0" y="482" width="1094" height="248" fill="url(#pChev)"/>
+  </svg>
+  <div class="title"><div class="t1">OFFRES MOBILES</div><div class="sep"></div><div class="t2">BOX PREMIUM ET SERIES<br>SPECIALES</div></div>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 8/9</div>
+</section>
+
+<!-- ======================= PAGE 9 — FORFAITS MOBILES ======================= -->
+<section class="page p9">
+  <div class="actu">
+    <div class="logo"><svg viewBox="0 0 60 60"><use href="#mascot"/></svg><div class="name">L'actu Co</div></div>
+    <div class="pills"><span>ACTUS</span><i></i><span>FIXE</span><i></i><span>MOBILE</span><i></i><span class="alt">OPTIONS</span><i></i><span>CHALLENGE</span><i></i><span>PARCOURS</span></div>
+  </div>
+  <table class="mob">
+    <colgroup><col style="width:64px"><col style="width:132px"><col style="width:138px"><col style="width:138px"><col style="width:138px"><col style="width:158px"><col style="width:156px"><col style="width:156px"></colgroup>
+    <tr>
+      <th></th>
+      <th class="grp">BiG tranquillité</th>
+      <th class="grp" colspan="2">Forfaits BiG</th>
+      <th></th><th></th>
+      <th class="grp" colspan="2">Forfaits subventionnés</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th class="h"><span class="g5">≡5G</span>Kids Watch</th>
+      <th class="h"><span class="g5">≡5G</span>Petit BiG</th>
+      <th class="h"><span class="g5">≡5G</span>Méga BiG</th>
+      <th class="h"><span class="g5">≡5G</span>Forfait Essentiel</th>
+      <th class="h"><span class="g5">≡5G</span>Forfait Confort</th>
+      <th class="h sub"><span class="g5">≡5G</span>Forfait Intégral</th>
+      <th class="h sub"><span class="g5">≡5G</span>Forfait Intégral +</th>
+    </tr>
+    <tr>
+      <td class="lb" rowspan="2"><div class="box" style="height:52px"><svg class="ic"><use href="#i-phone"/></svg></div></td>
+      <td style="font-style:italic">Appels illimités</td>
+      <td>2h</td>
+      <td rowspan="2"><div class="arr"><svg viewBox="0 0 32 32"><path d="M8 24 L24 8 M24 8 h-7 M24 8 v7 M8 24 h7 M8 24 v-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>France, Europe,<br>DOM et Suisse</div></td>
+      <td colspan="2" style="font-style:italic">Appels illimités</td>
+      <td colspan="2" style="font-style:italic">Appels illimités</td>
+    </tr>
+    <tr>
+      <td colspan="2">FR → FR/DOM<br>EU/DOM → FR/EU/DOM</td>
+      <td>FR → FR/DOM<br>EU/DOM → FR/EU/DOM</td>
+      <td>FR → FR/DOM<br>EU/DOM → FR/EU/DOM/Suisse<br>Suisse → FR/EU/DOM/Suisse</td>
+      <td colspan="2"><div class="arr"><svg viewBox="0 0 32 32"><path d="M8 24 L24 8 M24 8 h-7 M24 8 v7 M8 24 h7 M8 24 v-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>France, Europe, DOM et Suisse</div></td>
+    </tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:32px"><svg class="ic"><use href="#i-at"/></svg></div></td>
+      <td><b>2Go</b><br>France, Europe, DOM</td>
+      <td><b>1Go</b><br>France, Europe, DOM</td>
+      <td><b>250Go</b><br>France, Europe, DOM, Suisse</td>
+      <td><b>20Go</b><br>France, Europe, DOM</td>
+      <td><b>130Go</b><br>France, Europe, DOM, Suisse</td>
+      <td><b>250Go</b><br>France, Europe, DOM, Suisse</td>
+      <td><b>400Go</b><br>France, Europe, DOM, Suisse</td>
+    </tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:30px"><svg class="ic"><use href="#i-globe"/></svg></div></td>
+      <td class="e"></td><td class="e"></td>
+      <td><i>Appels illimités</i><br>France → les fixes de 120 dest</td>
+      <td class="e"></td><td class="e"></td>
+      <td colspan="2"><i>Appels illimités</i><br>France → les fixes de 120 destinations</td>
+    </tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:30px"><svg class="ic"><use href="#i-atglobe"/></svg></div></td>
+      <td class="e"></td><td class="e"></td>
+      <td><b>40Go</b> dans 87 destinations dont USA et Maghreb</td>
+      <td class="e"></td><td class="e"></td>
+      <td colspan="2"><b>40Go</b> dans 87 destinations dont USA et Maghreb</td>
+    </tr>
+    <tr>
+      <td class="lb" rowspan="3"><div class="box" style="height:76px"><svg class="ic"><use href="#i-block"/></svg></div></td>
+      <td colspan="2" rowspan="3" style="background:transparent"><div style="background:#e6e8ec;padding:5px">Option de blocage</div></td>
+      <td class="e" rowspan="3"></td>
+      <td rowspan="3" style="background:transparent"><div style="background:#e6e8ec;padding:5px">Option de blocage</div></td>
+      <td class="e" rowspan="3"></td>
+      <td colspan="2">Multi-SIM</td>
+    </tr>
+    <tr><td colspan="2"><span class="btv" style="font-size:11px">b.tv</span> <span style="font-size:6.5px">multi-écrans</span> inclus</td></tr>
+    <tr><td colspan="2"><b>Clients <span class="big-logo">BiG</span> :</b> Internet illimité en France Métropolitaine</td></tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:30px"><svg class="ic"><use href="#i-mobile"/></svg></div></td>
+      <td colspan="7" style="font-size:9.5px;color:#4a4f5a">Mini Crédit - Crédit 12/24 mois avec frais - Crédit 4 fois sans frais - All sites TLV</td>
+    </tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:48px">Prix<br>prospect</div></td>
+      <td class="p"><span class="pz"><b>9</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b>7</b><span>€<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b>29</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b>16</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b>19</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p d"><div class="pp"><span class="pz"><b>34</b><span>€99<small>/mois</small></span></span><em>puis</em><span class="pz"><b style="font-size:24px">44</b><span>€99<small>/mois</small></span></span></div><span class="x12">x 12 mois</span></td>
+      <td class="p d"><span class="pz"><b>59</b><span>€99<small>/mois</small></span></span></td>
+    </tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:44px"><span class="bigl">Prix BiG</span><span class="disc">-5<sup>€</sup></span></div></td>
+      <td class="e" rowspan="3"></td><td class="e" rowspan="3"></td><td class="e" rowspan="3"></td>
+      <td class="p"><span class="pz"><b>11</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b>14</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p d"><div class="pp"><span class="pz"><b>29</b><span>€99<small>/mois</small></span></span><em>puis</em><span class="pz"><b style="font-size:24px">39</b><span>€99<small>/mois</small></span></span></div><span class="x12">x 12 mois</span></td>
+      <td class="p d"><span class="pz"><b>54</b><span>€99<small>/mois</small></span></span></td>
+    </tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:44px"><span class="disc">-8<sup>€</sup></span></div></td>
+      <td class="p"><span class="pz"><b>8</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b>11</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p d"><div class="pp"><span class="pz"><b>26</b><span>€99<small>/mois</small></span></span><em>puis</em><span class="pz"><b style="font-size:24px">36</b><span>€99<small>/mois</small></span></span></div><span class="x12">x 12 mois</span></td>
+      <td class="p d"><span class="pz"><b>51</b><span>€99<small>/mois</small></span></span></td>
+    </tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:44px"><span class="disc">-10<sup>€</sup></span></div></td>
+      <td class="p"><span class="pz"><b>6</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b>9</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p d"><div class="pp"><span class="pz"><b>24</b><span>€99<small>/mois</small></span></span><em>puis</em><span class="pz"><b style="font-size:24px">34</b><span>€99<small>/mois</small></span></span></div><span class="x12">x 12 mois</span></td>
+      <td class="p d"><span class="pz"><b>49</b><span>€99<small>/mois</small></span></span></td>
+    </tr>
+    <tr>
+      <td class="lb"><div class="box" style="height:34px">Prix Forfait<br><span class="bigl">BiG</span></div></td>
+      <td class="p"><span class="pz"><b style="font-size:24px">4</b><span>€99<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b style="font-size:24px">2</b><span>€<small>/mois</small></span></span></td>
+      <td class="p"><span class="pz"><b style="font-size:24px">19</b><span>€99<small>/mois</small></span></span></td>
+      <td class="e" colspan="4"></td>
+    </tr>
+  </table>
+  <div class="foot">Reconstruction pour révision personnelle — d'après le support de formation interne · p. 9/9</div>
+</section>
+
+<script>
+/* Aperçu page par page : ouvrir le fichier avec #shot3 pour n'afficher que la page 3 */
+(function () {
+  var m = location.hash.match(/^#shot(\d+)$/); if (!m) return;
+  var n = +m[1]; document.body.style.background = '#fff';
+  document.querySelectorAll('.page').forEach(function (p, i) { p.style.margin = '0'; p.style.boxShadow = 'none'; if (i !== n - 1) p.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>

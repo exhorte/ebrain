@@ -1,0 +1,31 @@
+filters:
+  and:
+    - 'type == "agent"'
+    - '!file.inFolder("90_TEMPLATES")'
+formulas:
+  agent: 'link(file.path, if(title, title, file.name))'
+properties:
+  formula.agent:
+    displayName: Agent
+views:
+  - type: table
+    name: Registre
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - formula.agent
+      - role
+      - runtime
+      - schedule
+      - business
+  - type: table
+    name: Staff IA ExponentValue
+    filters:
+      and:
+        - 'file.inFolder("30_INCOME_SOURCE/EXPONENTVALUE/AI-STAFF")'
+    order:
+      - formula.agent
+      - role
+      - status
+      - runtime

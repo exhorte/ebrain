@@ -1,0 +1,19 @@
+filters:
+  and:
+    - 'type == "goal"'
+    - '!file.inFolder("90_TEMPLATES")'
+properties:
+  progress:
+    displayName: "%"
+views:
+  - type: table
+    name: Par horizon
+    groupBy:
+      property: horizon
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - domain
+      - target
+      - progress

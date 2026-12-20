@@ -1,0 +1,80 @@
+---
+type: yearly-plan
+year: {{year}}
+status: planned
+tags:
+  - planning/yearly
+---
+
+# Year Plan — {{year}}
+
+```dataviewjs
+await dv.view("{{root}}/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "nav" })
+```
+
+> Contexte long terme (sans le recopier) : [[10_LIFE/12_GOALS/1-Year|Objectifs à 1 an]] · [[10_LIFE/12_GOALS/3-Year|3 ans]] · [[10_LIFE/11_IDENTITY/Vision|Vision]]
+
+## Year Vision
+
+- **Vision générale :** 
+- **Ce que je veux accomplir :** 
+- **Ce que je veux améliorer :** 
+- **Changements importants attendus :** 
+
+## Life Areas
+
+| Life Area | Intention pour {{year}} | Objective (ID) |
+|---|---|---|
+| Career & Education |  |  |
+| Business & Entrepreneurship |  |  |
+| Skills & Development |  |  |
+| Financial Life |  |  |
+| Health & Fitness |  |  |
+| Personal Development |  |  |
+
+## Annual Objectives
+
+> [!tip] Maximum 3 objectifs — identifiants stables
+> Écrire le nom de l'objectif juste après `- [ ]`, puis compléter les sous-points. `area` = un des six Life Areas. `obj_status` : Not Started · In Progress · Achieved · Partially Achieved · Not Achieved · Dropped.
+
+- [ ]  [obj_id:: OBJ-{{year}}-001] [area:: ] [due:: ] [obj_status:: Not Started]
+    - Why it matters : 
+    - Expected Outcome : 
+    - Key Results : 
+    - Related Projects : 
+- [ ]  [obj_id:: OBJ-{{year}}-002] [area:: ] [due:: ] [obj_status:: Not Started]
+    - Why it matters : 
+    - Expected Outcome : 
+    - Key Results : 
+    - Related Projects : 
+- [ ]  [obj_id:: OBJ-{{year}}-003] [area:: ] [due:: ] [obj_status:: Not Started]
+    - Why it matters : 
+    - Expected Outcome : 
+    - Key Results : 
+    - Related Projects : 
+
+## Strategic Projects
+
+| Project | Objective (ID) | Résultat attendu | Lien |
+|---|---|---|---|
+|  |  |  |  |
+
+## Monthly Distribution
+
+| Month | Objectifs / étapes | Milestone |
+|---|---|---|
+{{monthly_distribution_rows}}
+
+## Important Deadlines
+
+> Une échéance par ligne : `- [ ] Événement [due:: YYYY-MM-DD]` (examens, candidatures, lancements…). Elles remontent dans les dashboards.
+
+- [ ]  [due:: ]
+
+## Success Indicators
+
+- 
+
+## Notes & Reflections
+
+- 

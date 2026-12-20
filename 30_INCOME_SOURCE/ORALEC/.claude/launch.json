@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "oralec-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "04_code", "run", "start", "--", "-p", "3100"],
+      "port": 3100
+    }
+  ]
+}

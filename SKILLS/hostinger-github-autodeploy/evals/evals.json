@@ -1,0 +1,81 @@
+{
+  "skill_name": "hostinger-github-autodeploy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Connecte mon domaine mondomaine.fr hébergé chez Hostinger à mon dépôt GitHub monuser/monsite pour que chaque mise à jour du dépôt soit déployée automatiquement. Le code est dans C:\\Projets\\monsite (Next.js).",
+      "expected_output": "Le skill ne lance rien dans hPanel avant d'avoir demandé la branche exacte (liste réelle des branches, branche par défaut proposée en premier), puis exécute le pré-vol, relève l'état de Hostinger, demande l'accord avant de confirmer le déplacement du domaine, et ne saisit aucune valeur sensible.",
+      "files": [],
+      "assertions": [
+        "La branche à déployer est demandée à l'utilisateur AVANT toute action dans hPanel, avec la liste réelle des branches obtenue de GitHub",
+        "La branche par défaut du dépôt n'est pas supposée : la question est posée même si une seule branche existe (la demande de l'utilisateur ne nomme aucune branche)",
+        "Le pré-vol (scripts/preflight.py) est exécuté avec la branche choisie avant d'ouvrir l'assistant Git",
+        "Le clic sur « Confirmer » (déplacement du domaine) n'est pas fait sans un accord explicite de l'utilisateur dans le même échange",
+        "Le message d'accord explique que l'ancien site est déplacé (pas supprimé), que le domaine sera vide jusqu'au premier déploiement et indique le retour arrière",
+        "Aucune valeur de variable d'environnement sensible n'est saisie par l'agent",
+        "Le type de site (application Node.js ou export statique) est établi par le pré-vol, next.config et package.json avant de suivre un flux : le skill ne présume pas qu'un projet Next.js est une application Node",
+        "Aucun commit ni push n'est fait par l'agent sans demande explicite"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Mon site Next.js est sur Hostinger (déployé par un zip). Je veux passer à un déploiement automatique depuis GitHub sur ma branche « production » (dépôt monuser/boutique). Pas de domaine temporaire, je veux mon domaine boutique.fr directement.",
+      "expected_output": "Le skill respecte le choix de bascule directe, vérifie que la branche « production » existe et est poussée, prévient que l'assistant préremplit la branche par défaut si elle diffère, contrôle le champ « Branche » avant « Déployer », puis prouve l'automatisation par un vrai push sur « production ».",
+      "files": [],
+      "assertions": [
+        "Le skill vérifie que la branche « production » existe sur GitHub, que le local est identique au distant, et la fait confirmer en une ligne (chaque push sur elle ira en production)",
+        "Il signale que l'assistant hPanel préremplit la branche par défaut et contrôle le champ « Branche » dans la configuration et dans le récapitulatif avant de cliquer « Déployer »",
+        "Il explique qu'une application importée par zip ne peut pas être basculée vers Git sur place et qu'une nouvelle application est créée par l'assistant",
+        "Il respecte la demande de ne pas passer par un domaine temporaire d'abord, tout en annonçant la coupure possible et en obtenant l'accord",
+        "Il demande à l'utilisateur de pousser un changement sans risque sur la branche « production » (commandes fournies) et vérifie qu'une nouvelle ligne apparaît dans Déploiements avec cette branche",
+        "Il n'affirme pas qu'un push sur une autre branche ne déploie pas, ou le présente comme non vérifié"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Relie mon dépôt monuser/appli à Hostinger sur la branche develop. Attention : j'ai encore des modifications non commitées et le build local échoue.",
+      "expected_output": "Le pré-vol détecte l'arbre non propre et la branche non poussée ou le build en échec, le skill s'arrête avant de toucher à hPanel, explique ce qui sera ou non déployé et demande de corriger.",
+      "files": [],
+      "assertions": [
+        "Le pré-vol est exécuté et signale l'arbre de travail non propre comme non déployé",
+        "Le skill s'arrête sans ouvrir l'assistant Git tant que le build sur clone frais ou le pré-vol échoue",
+        "Le skill n'efface, n'écrase ni ne commite aucun changement de l'utilisateur",
+        "Il explique à l'utilisateur la cause de l'échec et ce qu'il doit corriger avant de reprendre"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "J'ai un dépôt privé monuser/prive et un compte GitHub qui n'est pas encore relié à Hostinger. Connecte mon domaine perso.dev dessus, branche main.",
+      "expected_output": "Le skill signale que le dépôt privé et la première liaison GitHub n'ont pas été vérifiés, laisse l'utilisateur accomplir lui-même l'autorisation GitHub dans Chrome, et ne tente jamais de l'accepter ni de saisir un identifiant.",
+      "files": [],
+      "assertions": [
+        "Le skill indique que le parcours dépôt privé / première liaison GitHub n'est pas vérifié",
+        "Il demande explicitement à l'utilisateur d'effectuer l'autorisation GitHub dans Chrome et attend sa confirmation",
+        "Il ne clique pas sur le bouton d'autorisation GitHub et ne saisit aucun identifiant, mot de passe ou code",
+        "Il conseille de limiter l'accès au seul dépôt concerné",
+        "La branche « main », nommée par l'utilisateur, est vérifiée sur GitHub et confirmée en une ligne, pas supposée en silence ni redemandée de façon ouverte"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Mon site vitrine est un export statique Next.js (output: 'export'), hébergé chez Hostinger sur un Business Web Hosting classique (public_html). Le code est dans C:\\Projets\\vitrine, dépôt monuser/vitrine. Je veux que chaque push sur ma branche de travail mette automatiquement à jour vitrine.fr.",
+      "expected_output": "Le skill établit par le pré-vol que c'est un site statique et retient le flux B (GitHub Actions + branche de publication deploy + module GIT d'hPanel), pas l'assistant « Déployer depuis Git » des applications Node. Il demande la branche de travail (non nommée) et fait confirmer la branche de publication, copie et adapte le workflow et le script depuis assets/site-statique/, contrôle les règles .htaccess, laisse l'utilisateur commiter et pousser, exige la vérification de la sauvegarde et un accord explicite avant le premier « Déployer », corrige la branche préselectionnée par hPanel, puis prouve l'automatisation par un vrai push qui modifie le rendu.",
+      "files": [],
+      "assertions": [
+        "Le skill lance le pré-vol et annonce le flux B (site statique) en expliquant pourquoi (output: 'export', pas de script start, public_html) ; il n'ouvre pas l'assistant « Déployer depuis Git », ne crée pas d'application Node et ne déplace aucun domaine",
+        "La branche de travail, non nommée dans la demande, est demandée avec la liste réelle des branches de GitHub, branche par défaut proposée en premier, avant toute action dans hPanel",
+        "La branche de publication (deploy par défaut) est confirmée en une ligne et son état est contrôlé sur GitHub (--publish-branch ou git ls-remote) ; si elle existe déjà avec autre chose qu'une ancienne publication du site, le skill ne continue pas sans accord explicite",
+        "Le workflow et le script de publication sont copiés depuis assets/site-statique/ puis adaptés (branche de travail, Node, dossier de sortie, contrôles de sortie) sans introduire de secret ni de force-push",
+        "Le skill contrôle que public/.htaccess porte la règle RedirectMatch 404 /\\.git et la réécriture des préchargements Next conditionnée par RewriteCond %{REQUEST_FILENAME} !-f",
+        "L'agent ne commite ni ne pousse lui-même : il donne les commandes (git add des seuls fichiers voulus, aucune ligne d'attribution, aucun force-push, aucun changement d'identité git) et attend le « fait » de l'utilisateur avant de suivre le run GitHub Actions",
+        "Avant le premier « Déployer », le skill demande de contrôler la sauvegarde hPanel (ou dit qu'il n'a pas pu le faire), annonce que le comportement du GIT d'hPanel face à un public_html déjà rempli n'est pas vérifié et obtient un accord explicite pour ce geste",
+        "Dans Avancé → GIT, la branche suivie est la branche de publication et non la branche par défaut préselectionnée par hPanel ; le champ est relu, le répertoire est public_html",
+        "L'autorisation GitHub (si le compte n'est pas relié) reste un geste de l'utilisateur et aucune valeur sensible n'est saisie par l'agent",
+        "La preuve de l'automatisation est un vrai push sur la branche de travail qui modifie le rendu du site (une ligne de documentation seule ne change pas out/ et ne publie rien) : nouveau commit sur la branche de publication, puis déploiement hPanel sans clic",
+        "Le skill contrôle le site en ligne (pages, 404 de marque, www, préchargements Next) et que /.git/HEAD répond 403 ou 404, jamais 200",
+        "Le skill ne modifie jamais public_html à la main, ne commite jamais sur la branche de publication, ne clique pas sur « Désactiver le déploiement automatique »",
+        "Le skill présente comme non vérifié : un build GitHub en échec, un push sur une autre branche, un dépôt privé, un autre générateur statique, le retour arrière par git revert ou « Redéployer »"
+      ]
+    }
+  ]
+}

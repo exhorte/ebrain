@@ -1,0 +1,62 @@
+filters:
+  and:
+    - '!file.inFolder("90_TEMPLATES")'
+    - or:
+        - 'type == "concept"'
+        - 'type == "evergreen"'
+        - 'type == "model"'
+        - 'type == "moc"'
+        - 'type == "research"'
+        - 'type == "literature"'
+formulas:
+  maj: 'file.mtime.relative()'
+properties:
+  formula.maj:
+    displayName: Modifié
+views:
+  - type: table
+    name: Par maturité
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - domain
+      - origin
+      - verified
+      - formula.maj
+  - type: table
+    name: IA non vérifiées
+    filters:
+      and:
+        - 'origin == "ai"'
+        - 'verified != true'
+    order:
+      - file.name
+      - type
+      - agent
+      - source
+      - formula.maj
+  - type: table
+    name: Sans source
+    filters:
+      and:
+        - 'type != "moc"'
+        - 'source.isEmpty()'
+    order:
+      - file.name
+      - type
+      - domain
+  - type: table
+    name: Récentes
+    order:
+      - file.name
+      - type
+      - status
+      - domain
+      - formula.maj
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 20

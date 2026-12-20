@@ -1,0 +1,1 @@
+j'aimerais cree un team complete d'agent de programmer qui interagie entre eux pour mon entreprise qui m'aiderons dans la conception d'application et autre au quel je donnerais une roadmap complete du proejt a realiser et il se chargeron de le metre en place
