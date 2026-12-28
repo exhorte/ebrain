@@ -45,12 +45,12 @@ tags:
   "correlation_assets": ["DXY", "US10Y", "EURUSD", "USDJPY", "NQ100", "SP500", "Silver", "Brent", "BTC"],
   "trading": {
     "dashboard": "01_DASHBOARD/📈 Trading",
-    "market_note_pattern": "50_TRADING/51_MARKETS/{pair}/{pair}",
-    "analysis_dir": "50_TRADING/52_ANALYSIS",
-    "journal_daily_dir": "50_TRADING/54_JOURNAL/Daily",
-    "journal_weekly_dir": "50_TRADING/54_JOURNAL/Weekly",
-    "strategies": "50_TRADING/53_STRATEGIES/STRATEGIES",
-    "risk": "50_TRADING/56_RISK/Risk-Management",
+    "market_note_pattern": "30_INCOME_SOURCE/TRADING/51_MARKETS/{pair}/{pair}",
+    "analysis_dir": "30_INCOME_SOURCE/TRADING/52_ANALYSIS",
+    "journal_daily_dir": "30_INCOME_SOURCE/TRADING/54_JOURNAL/Daily",
+    "journal_weekly_dir": "30_INCOME_SOURCE/TRADING/54_JOURNAL/Weekly",
+    "strategies": "30_INCOME_SOURCE/TRADING/53_STRATEGIES/STRATEGIES",
+    "risk": "30_INCOME_SOURCE/TRADING/56_RISK/Risk-Management",
     "daily_analysis_note_pattern": "",
     "weekly_review_note_pattern": "",
     "economic_calendar_url": "https://www.forexfactory.com/calendar"
@@ -71,15 +71,15 @@ tags:
 | `deadline_horizon_days` | 14 | Horizon des « échéances proches » du dashboard général. |
 | `followed_pairs` | 5 paires | Paires affichées dans la Market Analysis quotidienne et les niveaux hebdomadaires. |
 | `correlation_assets` | 9 actifs | Actifs de corrélation à surveiller. |
-| `trading.*` | chemins | Liens vers le **Trading Workspace** existant (`50_TRADING/` + `01_DASHBOARD/📈 Trading`), vérifiés le 2026-12-06. |
+| `trading.*` | chemins | Liens vers le **Trading Workspace** existant (`30_INCOME_SOURCE/TRADING/` + `01_DASHBOARD/📈 Trading`), mis à jour le 2026-12-28. |
 
 ## Trading Workspace — champs à compléter
 
 Le Trading Workspace n'a pas encore de convention de nom pour les analyses détaillées.
 Ces deux champs sont **volontairement vides** (aucun chemin inventé) :
 
-- `daily_analysis_note_pattern` — modèle de chemin de l'analyse quotidienne détaillée, par exemple `50_TRADING/54_JOURNAL/Daily/{date}` (variables : `{date}`, `{week_start}`).
-- `weekly_review_note_pattern` — modèle de chemin de la revue de marché hebdomadaire, par exemple `50_TRADING/54_JOURNAL/Weekly/{week_start}`.
+- `daily_analysis_note_pattern` — modèle de chemin de l'analyse quotidienne détaillée, par exemple `30_INCOME_SOURCE/TRADING/54_JOURNAL/Daily/{date}` (variables : `{date}`, `{week_start}`).
+- `weekly_review_note_pattern` — modèle de chemin de la revue de marché hebdomadaire, par exemple `30_INCOME_SOURCE/TRADING/54_JOURNAL/Weekly/{week_start}`.
 
 Une fois renseignés, les **nouvelles** pages générées contiendront le lien. Tant qu'ils sont vides, les pages affichent un champ `market_analysis_link` à remplir à la main.
 

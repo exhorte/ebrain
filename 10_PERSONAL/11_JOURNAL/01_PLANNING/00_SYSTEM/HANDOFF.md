@@ -17,7 +17,7 @@ tags:
 
 ## État au 2026-12-06
 
-- Système **construit et testé** (phases 1 à 8) : voir [[10_PERSONAL/11_JOURNAL/01_PLANNING/README|README]] et le rapport [[70_INBOX/To-Process/2026-12-06 Personal Management - rapport final]].
+- Système **construit et testé** (phases 1 à 8) : voir [[10_PERSONAL/11_JOURNAL/01_PLANNING/README|README]] et le rapport [[50_INBOX/To-Process/2026-12-06 Personal Management - rapport final]].
 - Périodes générées : `2026/`, `2026/12_DECEMBER/`, `WEEK_2026-12-06_TO_2026-12-12/` (22 fichiers, sans données).
 - Tests : `node --test 10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/tests/` → 5/5. `check` sur le vault réel → 0 erreur.
 - **Rien n'est commité** (le vault contient par ailleurs ~280 changements non commités d'autres travaux).

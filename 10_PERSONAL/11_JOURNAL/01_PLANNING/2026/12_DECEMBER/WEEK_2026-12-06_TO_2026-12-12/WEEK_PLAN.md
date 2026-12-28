@@ -62,7 +62,7 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 ## Market Review & Preparation
 
 > [!info] Résumé seulement
-> Préparé pendant la *Market Review* du week-end. Les analyses détaillées restent dans le Trading Workspace : [[01_DASHBOARD/📈 Trading|Trading Workspace]] · Analyses : `50_TRADING/52_ANALYSIS/` · [[50_TRADING/53_STRATEGIES/STRATEGIES|Stratégies]] · [[50_TRADING/56_RISK/Risk-Management|Risk Management]]
+> Préparé pendant la *Market Review* du week-end. Les analyses détaillées restent dans le Trading Workspace : [[01_DASHBOARD/📈 Trading|Trading Workspace]] · Analyses : `30_INCOME_SOURCE/TRADING/52_ANALYSIS/` · [[30_INCOME_SOURCE/TRADING/53_STRATEGIES/STRATEGIES|Stratégies]] · [[30_INCOME_SOURCE/TRADING/56_RISK/Risk-Management|Risk Management]]
 
 ### Previous Week Recap
 - 
@@ -80,11 +80,11 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 
 | Pair | Key Levels | Bias | Notes |
 |---|---|---|---|
-| [[50_TRADING/51_MARKETS/XAUUSD/XAUUSD\|XAUUSD]] |  |  |  |
-| [[50_TRADING/51_MARKETS/BTCUSD/BTCUSD\|BTCUSD]] |  |  |  |
-| [[50_TRADING/51_MARKETS/EURUSD/EURUSD\|EURUSD]] |  |  |  |
-| [[50_TRADING/51_MARKETS/GBPUSD/GBPUSD\|GBPUSD]] |  |  |  |
-| [[50_TRADING/51_MARKETS/GBPJPY/GBPJPY\|GBPJPY]] |  |  |  |
+| [[30_INCOME_SOURCE/TRADING/51_MARKETS/XAUUSD/XAUUSD\|XAUUSD]] |  |  |  |
+| [[30_INCOME_SOURCE/TRADING/51_MARKETS/BTCUSD/BTCUSD\|BTCUSD]] |  |  |  |
+| [[30_INCOME_SOURCE/TRADING/51_MARKETS/EURUSD/EURUSD\|EURUSD]] |  |  |  |
+| [[30_INCOME_SOURCE/TRADING/51_MARKETS/GBPUSD/GBPUSD\|GBPUSD]] |  |  |  |
+| [[30_INCOME_SOURCE/TRADING/51_MARKETS/GBPJPY/GBPJPY\|GBPJPY]] |  |  |  |
 
 ### Link to Detailed Market Analysis
 _Modèle de note non configuré : renseigner `trading.weekly_review_note_pattern` dans SYSTEM_CONFIG, ou coller le lien ci-dessous._

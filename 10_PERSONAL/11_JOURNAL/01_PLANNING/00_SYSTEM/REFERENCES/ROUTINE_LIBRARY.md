@@ -75,4 +75,4 @@ Champs : `id` (stable), `name`, `group` (`morning` ou `night` — section de la 
 
 ## Liens
 
-- Anciennes fiches de routine (génériques, non modifiées) : [[10_PERSONAL/11_JOURNAL/16_ROUTINES/Morning/Morning-Routine|Morning-Routine]] · [[10_PERSONAL/11_JOURNAL/16_ROUTINES/Evening/Evening-Routine|Evening-Routine]]
+- Anciennes fiches de routine (introuvables sur le disque depuis la réorganisation du vault) : `10_PERSONAL/11_JOURNAL/16_ROUTINES/Morning/Morning-Routine` · `10_PERSONAL/11_JOURNAL/16_ROUTINES/Evening/Evening-Routine`
