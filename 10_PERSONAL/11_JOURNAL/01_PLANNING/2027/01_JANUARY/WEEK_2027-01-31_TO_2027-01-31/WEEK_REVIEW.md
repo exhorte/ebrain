@@ -1,23 +1,23 @@
 ---
 type: weekly-review
 week_start: 2027-01-31
-week_end: 2027-02-06
+week_end: 2027-01-31
 month: 2027-01
 status: planned
-week_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/WEEK_PLAN|Week 2027-01-31]]"
+week_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-01-31/WEEK_PLAN|Week 2027-01-31]]"
 tags:
   - planning/weekly
   - planning/review
 ---
 
-# Week Review — 2027-01-31 → 2027-02-06
+# Week Review — 2027-01-31 → 2027-01-31
 
 ```dataviewjs
 await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "nav" })
 ```
 
 > [!info] Revue hebdomadaire ([[10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/REFERENCES/REVIEW_FRAMEWORK|Review Framework]])
-> À faire le samedi soir ou le dimanche. Les chiffres ci-dessous sont **calculés** depuis les 7 pages quotidiennes : ne rien recopier, écrire seulement la synthèse.
+> À faire le samedi soir ou en fin de mois. Les chiffres ci-dessous sont **calculés** depuis les pages quotidiennes de la semaine : ne rien recopier, écrire seulement la synthèse.
 
 ## Weekly Objectives Review
 

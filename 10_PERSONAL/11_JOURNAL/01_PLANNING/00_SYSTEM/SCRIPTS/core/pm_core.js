@@ -87,9 +87,26 @@ module.exports = function pm_core() {
   const fmt = (dt) => dt.toISOString().slice(0, 10);
   function addDays(s, n) { const dt = parseISO(s); dt.setUTCDate(dt.getUTCDate() + n); return fmt(dt); }
   const weekday = (s) => parseISO(s).getUTCDay(); // 0 = dimanche
-  const weekStart = (s) => addDays(s, -weekday(s));
-  const weekEnd = (s) => addDays(weekStart(s), 6);
-  function weekDates(s) { const ws = weekStart(s); return [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(ws, i)); }
+  const rawWeekStart = (s) => addDays(s, -weekday(s));
+  /** Début de semaine borné au mois : dimanche, ou le 1er du mois si la semaine est déjà entamée. */
+  function weekStart(s) {
+    const raw = rawWeekStart(s);
+    const first = `${s.slice(0, 7)}-01`;
+    return raw < first ? first : raw;
+  }
+  /** Fin de semaine bornée au mois : samedi, ou le dernier jour du mois si la semaine déborde. */
+  function weekEnd(s) {
+    const raw = addDays(rawWeekStart(s), 6);
+    const last = lastDayOfMonth(yearOf(s), monthOf(s));
+    return raw > last ? last : raw;
+  }
+  function weekDates(s) {
+    const start = weekStart(s);
+    const end = weekEnd(s);
+    const out = [];
+    for (let d = start; d <= end; d = addDays(d, 1)) out.push(d);
+    return out;
+  }
   const yearOf = (s) => Number(s.slice(0, 4));
   const monthOf = (s) => Number(s.slice(5, 7));
   const monthKey = (s) => s.slice(0, 7);
@@ -102,7 +119,7 @@ module.exports = function pm_core() {
   const dayName = (s) => title(DAYS[weekday(s)]);
   const monthName = (m) => title(MONTHS[m - 1]);
 
-  /** Dimanches dont la semaine appartient au mois (règle : le dimanche est dans le mois). */
+  /** Dimanches du mois (conservé pour compatibilité). */
   function sundaysOfMonth(y, m) {
     const out = [];
     let d = `${y}-${pad(m)}-01`;
@@ -111,11 +128,20 @@ module.exports = function pm_core() {
     return out;
   }
 
+  /** Débuts de semaine du mois : la 1re commence le 1er (même en cours de semaine), puis chaque dimanche. */
+  function weeksOfMonth(y, m) {
+    const out = [];
+    const last = lastDayOfMonth(y, m);
+    let d = `${y}-${pad(m)}-01`;
+    while (d <= last) { out.push(d); d = addDays(weekEnd(d), 1); }
+    return out;
+  }
+
   /** Intervalle [start, end] d'une période. key : date (day/week), YYYY-MM (month), YYYY (year). */
   function periodRange(scope, key) {
     key = String(key);
     if (scope === "day") { parseISO(key); return { start: key, end: key }; }
-    if (scope === "week") { const ws = weekStart(key); return { start: ws, end: addDays(ws, 6) }; }
+    if (scope === "week") { return { start: weekStart(key), end: weekEnd(key) }; }
     if (scope === "month") {
       if (!/^\d{4}-\d{2}$/.test(key)) throw new Error(`Mois invalide (YYYY-MM) : ${key}`);
       const y = Number(key.slice(0, 4)); const m = Number(key.slice(5, 7));
@@ -130,7 +156,7 @@ module.exports = function pm_core() {
   function previousKey(scope, key) {
     key = String(key);
     if (scope === "day") return addDays(key, -1);
-    if (scope === "week") return addDays(weekStart(key), -7);
+    if (scope === "week") return weekStart(addDays(weekStart(key), -1));
     if (scope === "month") {
       let y = Number(key.slice(0, 4)); let m = Number(key.slice(5, 7)) - 1;
       if (m === 0) { m = 12; y -= 1; }
@@ -149,7 +175,7 @@ module.exports = function pm_core() {
     const templates = `${root}/${(cfg && cfg.templates_dir) || "00_SYSTEM/TEMPLATES"}`;
     const yearDir = (y) => `${planning}/${y}`;
     const monthDir = (y, m) => `${yearDir(y)}/${pad(m)}_${MONTHS[m - 1]}`;
-    const weekFolderName = (ws) => `WEEK_${ws}_TO_${addDays(ws, 6)}`;
+    const weekFolderName = (s) => `WEEK_${weekStart(s)}_TO_${weekEnd(s)}`;
     const weekDir = (s) => { const ws = weekStart(s); return `${monthDir(yearOf(ws), monthOf(ws))}/${weekFolderName(ws)}`; };
     const dayFileName = (d) => `${d}_${DAYS[weekday(d)]}.md`;
     const dayFile = (d) => `${weekDir(d)}/${dayFileName(d)}`;
@@ -250,7 +276,7 @@ module.exports = function pm_core() {
   function monthCtx(cfg, P, y, m) {
     const md = P.monthDir(y, m);
     const key = `${y}-${pad(m)}`;
-    const weeks = sundaysOfMonth(y, m).map((ws, i) => `| W${i + 1} | ${ws} → ${addDays(ws, 6)} |  |`).join("\n");
+    const weeks = weeksOfMonth(y, m).map((ws, i) => `| W${i + 1} | ${ws} → ${weekEnd(ws)} |  |`).join("\n");
     return Object.assign(yearCtx(cfg, P, y), {
       month: key, month_name: monthName(m), month_num: pad(m),
       month_dashboard: link(`${md}/MONTH_DASHBOARD`, `Dashboard ${monthName(m)} ${y}`),
@@ -283,19 +309,21 @@ module.exports = function pm_core() {
   }
 
   function weekCtx(cfg, P, ws) {
-    const y = yearOf(ws); const m = monthOf(ws);
-    const wd = P.weekDir(ws);
-    const dates = weekDates(ws);
+    const start = weekStart(ws);
+    const end = weekEnd(start);
+    const y = yearOf(start); const m = monthOf(start);
+    const wd = P.weekDir(start);
+    const dates = weekDates(start);
     const distribution = dates.map((d) => `| ${tlink(P.dayFile(d), `${dayName(d)} ${d.slice(5)}`)} |  |  |`).join("\n");
     const dayLinks = dates.map((d) => `- ${link(P.dayFile(d), `${dayName(d)} ${d}`)}`).join("\n");
     const levels = (cfg.followed_pairs || []).map((p) => `| ${pairLink(cfg, p)} |  |  |  |`).join("\n");
     const t = cfg.trading || {};
-    const weeklyAnalysis = patternLink(t.weekly_review_note_pattern, ws, "Weekly market analysis")
+    const weeklyAnalysis = patternLink(t.weekly_review_note_pattern, start, "Weekly market analysis")
       || "_Modèle de note non configuré : renseigner `trading.weekly_review_note_pattern` dans SYSTEM_CONFIG, ou coller le lien ci-dessous._";
     return Object.assign(monthCtx(cfg, P, y, m), {
-      week_start: ws, week_end: addDays(ws, 6), week_label: `${ws} → ${addDays(ws, 6)}`,
+      week_start: start, week_end: end, week_label: `${start} → ${end}`,
       week_dashboard: link(`${wd}/WEEK_DASHBOARD`, "Week Dashboard"),
-      week_plan: link(`${wd}/WEEK_PLAN`, `Week ${ws}`),
+      week_plan: link(`${wd}/WEEK_PLAN`, `Week ${start}`),
       week_eisenhower: link(`${wd}/WEEK_EISENHOWER`, "Week Eisenhower"),
       week_review: link(`${wd}/WEEK_REVIEW`, "Week Review"),
       week_financial_review: link(`${wd}/WEEK_FINANCIAL_REVIEW`, "Week Finances"),
@@ -360,10 +388,8 @@ module.exports = function pm_core() {
   async function ensureWeek(adapter, cfg, P, anyDate, report, dryRun) {
     const ws = weekStart(anyDate);
     const dates = weekDates(ws);
-    // Mois du dossier (dimanche) + mois réels des 7 jours (transition de mois / d'année).
-    const months = [];
-    for (const d of dates) { const k = monthKey(d); if (!months.includes(k)) months.push(k); }
-    for (const k of months) await ensureMonth(adapter, cfg, P, Number(k.slice(0, 4)), Number(k.slice(5, 7)), report, dryRun);
+    // Chaque semaine reste strictement dans les limites de son mois.
+    await ensureMonth(adapter, cfg, P, yearOf(ws), monthOf(ws), report, dryRun);
     const wd = P.weekDir(ws);
     await ensureDir(adapter, wd, report, dryRun);
     const ctx = weekCtx(cfg, P, ws);
@@ -719,12 +745,15 @@ module.exports = function pm_core() {
         const w = /^WEEK_(\d{4}-\d{2}-\d{2})_TO_(\d{4}-\d{2}-\d{2})$/.exec(parts[2]);
         if (!w || !isISODate(w[1]) || !isISODate(w[2])) { add("error", "bad-week-folder", abs, "dossier de semaine invalide"); continue; }
         const ws = w[1];
-        if (weekday(ws) !== 0) add("error", "week-not-sunday", abs, `la semaine commence le ${dayName(ws)}, pas un dimanche`);
-        if (w[2] !== addDays(ws, 6)) add("error", "week-bad-end", abs, `fin attendue ${addDays(ws, 6)}`);
+        const expectedStart = weekStart(ws);
+        const expectedEnd = weekEnd(ws);
+        const validStart = ws === expectedStart;
+        if (!validStart) add("error", "week-bad-start", abs, `début attendu ${expectedStart} (dimanche ou 1er du mois), pas ${ws}`);
+        if (w[2] !== expectedEnd) add("error", "week-bad-end", abs, `fin attendue ${expectedEnd} (samedi ou dernier jour du mois)`);
         const expectedDir = P.weekDir(ws);
-        if (weekday(ws) === 0 && expectedDir !== abs) add("error", "week-wrong-month", abs, `devrait être dans ${expectedDir}`);
+        if (validStart && expectedDir !== abs) add("error", "week-wrong-month", abs, `devrait être dans ${expectedDir}`);
         for (const [f] of LEVEL_FILES.week) if (!allSet.has(`${abs}/${f}`)) add("error", "missing-file", `${abs}/${f}`, "fichier de semaine manquant");
-        if (weekday(ws) === 0) for (const d of weekDates(ws)) {
+        if (validStart) for (const d of weekDates(ws)) {
           const fp = `${abs}/${P.dayFileName(d)}`;
           if (!allSet.has(fp)) add("error", "missing-day", fp, "page quotidienne manquante");
         }
@@ -818,8 +847,8 @@ module.exports = function pm_core() {
     // constantes
     DEFAULT_ROOT, MONTHS, DAYS, DAY_CODES, LEVEL_FILES, FILE_TYPES, REQUIRED_PROPS, ROUTINE_STATUSES, OBJECTIVE_STATUSES,
     // dates
-    isISODate, parseISO, fmt, addDays, weekday, weekStart, weekEnd, weekDates, todayLocal, dayName, monthName,
-    monthKey, sundaysOfMonth, periodRange, previousKey, inRange, lastDayOfMonth,
+    isISODate, parseISO, fmt, addDays, weekday, rawWeekStart, weekStart, weekEnd, weekDates, todayLocal, dayName, monthName,
+    monthKey, sundaysOfMonth, weeksOfMonth, periodRange, previousKey, inRange, lastDayOfMonth,
     // chemins et config
     makePaths, link, noExt, loadConfig, extractJsonBlock,
     // routines et rendu

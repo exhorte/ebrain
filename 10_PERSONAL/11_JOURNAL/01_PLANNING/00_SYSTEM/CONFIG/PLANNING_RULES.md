@@ -36,13 +36,16 @@ Pas de trimestre, pas de cycle de trois semaines, pas de semestre.
 À chaque niveau (Year, Month, Week, Day) : **au plus 3** objectifs principaux, chacun avec un identifiant stable.
 Les tâches, projets et actions secondaires ne sont pas limités. `check` signale tout plan dépassant 3 objectifs renseignés.
 
-## R3 — Semaine dimanche → samedi
+## R3 — Semaine dimanche → samedi, bornée au mois
 
-La semaine commence le **dimanche** et se termine le **samedi**. Une semaine appartient au dossier du mois et de l'année de son dimanche ; ses 7 pages restent dans ce dossier, même en cas de changement de mois ou d'année.
+La semaine suit le cycle **dimanche → samedi**, mais **aucun dossier de semaine ne déborde sur un autre mois** :
+- La **dernière semaine** d'un mois s'arrête au dernier jour de ce mois (on n'ajoute pas les jours du mois suivant pour atteindre 7 jours ; les fichiers du dossier ne citent que les jours présents).
+- La **première semaine** d'un mois qui commence en cours de semaine ne contient que les jours restants de cette semaine (du 1er du mois au samedi).
+- Un mois ne contient donc que ses propres jours, et chaque dossier `WEEK_<début>_TO_<fin>/` porte exactement les dates incluses.
 
 ## R4 — Sélection par date réelle
 
-Toute consolidation (finances, routines, tâches, productivité) sélectionne les pages quotidiennes par leur propriété `date`. Les dashboards mensuels listent les semaines dont le dimanche est dans le mois.
+Toute consolidation (finances, routines, tâches, productivité) sélectionne les pages quotidiennes par leur propriété `date`. Les dashboards mensuels listent toutes les semaines du mois (première semaine à partir du 1er du mois, puis chaque dimanche).
 
 ## R5 — Source unique de vérité
 
@@ -58,7 +61,7 @@ Toute consolidation (finances, routines, tâches, productivité) sélectionne le
 
 ## R6 — Génération contrôlée
 
-- On ne crée pas toutes les pages d'une année d'avance. On génère : l'année et le mois au besoin, la semaine (avec ses 7 jours) au plus tard le dimanche.
+- On ne crée pas toutes les pages d'une année d'avance. On génère : l'année et le mois au besoin, la semaine (avec uniquement ses jours inclus dans le mois) au plus tard le dimanche ou le 1er du mois.
 - La génération ne remplace jamais un fichier existant ; relancer une commande est sans risque.
 - Une page quotidienne se crée toujours avec sa semaine complète.
 

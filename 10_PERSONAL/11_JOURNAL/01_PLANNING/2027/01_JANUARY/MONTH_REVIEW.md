@@ -16,7 +16,7 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 ```
 
 > [!info] Revue mensuelle ([[10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/REFERENCES/REVIEW_FRAMEWORK|Review Framework]])
-> Indicateurs calculés depuis les pages quotidiennes dont la **date** tombe dans le mois (y compris celles rangées dans une semaine du mois précédent). S'appuyer sur les revues hebdomadaires pour la synthèse.
+> Indicateurs calculés depuis les pages quotidiennes dont la **date** tombe dans le mois. S'appuyer sur les revues hebdomadaires pour la synthèse.
 
 ## Monthly Objectives Review
 

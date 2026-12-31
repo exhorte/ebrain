@@ -31,7 +31,7 @@ tags:
 |---|---|---|
 | Year | `YYYY/` | `2027/` |
 | Month | `MM_MONTHNAME/` (majuscules) | `01_JANUARY/`, `12_DECEMBER/` |
-| Week | `WEEK_<dimanche>_TO_<samedi>/` | `WEEK_2027-01-03_TO_2027-01-09/` |
+| Week | `WEEK_<début>_TO_<fin>/` | `WEEK_2027-01-03_TO_2027-01-09/` |
 | Day | `YYYY-MM-DD_DAYNAME.md` | `2027-01-03_SUNDAY.md` |
 
 Chemin complet d'une page quotidienne :
@@ -39,14 +39,14 @@ Chemin complet d'une page quotidienne :
 
 ### Transitions de mois et d'année
 
-Une semaine est rangée dans le mois **et** l'année de son **dimanche** :
+Aucune semaine ne traverse deux mois : chaque dossier de semaine est **strictement borné** au 1er et au dernier jour de son mois (règle R3).
 
 ```text
-2025/12_DECEMBER/WEEK_2025-12-28_TO_2026-01-03/
-    2025-12-28_SUNDAY.md … 2026-01-03_SATURDAY.md   ← les 7 pages restent ensemble
+2026/12_DECEMBER/WEEK_2026-12-27_TO_2026-12-31/   ← 5 jours (dim. 27 → jeu. 31)
+2027/01_JANUARY/WEEK_2027-01-01_TO_2027-01-02/    ← 2 jours (ven. 1er → sam. 2)
 ```
 
-Les consolidations utilisent toujours la propriété `date` de chaque page, jamais le dossier.
+Les fichiers `WEEK_*` ne listent que les jours effectivement présents dans leur dossier.
 Les numéros de semaine ISO ne sont **pas** utilisés (ISO = lundi-dimanche).
 
 ## Fichiers de période
@@ -75,7 +75,7 @@ Comme ces noms se répètent, **tous les liens utilisent le chemin complet** dep
 |---|---|---|
 | Objectif annuel | `OBJ-YYYY-NNN` | `OBJ-2027-001` |
 | Objectif mensuel | `OBJ-YYYY-MM-Mn` | `OBJ-2027-01-M2` |
-| Objectif hebdomadaire | `OBJ-<dimanche>-Wn` | `OBJ-2027-01-03-W1` |
+| Objectif hebdomadaire | `OBJ-<week_start>-Wn` | `OBJ-2027-01-03-W1` |
 | Objectif quotidien | `OBJ-YYYY-MM-DD-Dn` | `OBJ-2027-01-05-D3` |
 | Routine | `RT-NOM` | `RT-THE-PUSH` |
 | Projet (si besoin) | `PRJ-NOM` ou lien vers `20_PROJECTS/…/PROJECT` | `[[20_PROJECTS/ACTIVE/Fluent/PROJECT]]` |

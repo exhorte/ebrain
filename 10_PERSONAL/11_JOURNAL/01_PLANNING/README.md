@@ -24,7 +24,7 @@ Accueil : [[10_PERSONAL/11_JOURNAL/01_PLANNING/DASHBOARD|🧭 Dashboard]] · Rè
 - **3 objectifs principaux maximum** à chaque niveau, avec identifiants stables.
 - **La page quotidienne est le centre opérationnel** : Main Objectives, Morning Routine, Daily Tasks, Night Routine, Notes & Reflections (simplifiée le 2026-12-09 ; plus de suivi financier ni d'analyse de marché).
 - **Source unique** : chaque information est saisie une fois ; revues et dashboards la calculent.
-- Semaines **dimanche → samedi**, devise **XOF**.
+- Semaines **dimanche → samedi** bornées aux limites du mois, devise **XOF**.
 
 ## Architecture
 
@@ -45,7 +45,7 @@ Accueil : [[10_PERSONAL/11_JOURNAL/01_PLANNING/DASHBOARD|🧭 Dashboard]] · Rè
 │       └── tests/pm.test.js   tests automatisés (vault temporaire)
 ├── YYYY/                      YEAR_* (4 fichiers)
 │   └── MM_MONTHNAME/          MONTH_* (4 fichiers)
-│       └── WEEK_<dim>_TO_<sam>/   WEEK_* (4 fichiers) + 7 pages YYYY-MM-DD_DAYNAME.md
+│       └── WEEK_<début>_TO_<fin>/  WEEK_* (4 fichiers) + pages YYYY-MM-DD_DAYNAME.md du mois
 └── 01_ARCHIVE/                COMPLETED_YEARS/ · OLD_SYSTEMS/
 ```
 
@@ -81,9 +81,9 @@ Commande *Templater: Open insert template modal* (depuis n'importe quelle note o
 
 | Commande | Effet |
 |---|---|
-| `PM_TODAY` | crée la semaine en cours si besoin (4 fichiers + 7 jours, mois et année parents) et ouvre la page du jour |
+| `PM_TODAY` | crée la semaine en cours (jours inclus dans le mois) si besoin et ouvre la page du jour |
 | `PM_NEW_DAY` | demande une date, crée sa semaine si besoin, ouvre la page |
-| `PM_NEW_WEEK` | demande une date, crée la semaine dimanche → samedi qui la contient |
+| `PM_NEW_WEEK` | demande une date, crée la semaine bornée au mois qui la contient |
 | `PM_NEW_MONTH` | demande `YYYY-MM`, crée le mois (4 fichiers) |
 | `PM_NEW_YEAR` | demande `YYYY`, crée l'année (4 fichiers) |
 
@@ -105,7 +105,7 @@ Commandes : `today`, `new-year`, `new-month`, `new-week`, `new-day`, `check`, `r
 ### Garanties
 
 - **Idempotence** : un fichier existant n'est **jamais** modifié ni remplacé ; relancer une commande ne crée aucun doublon.
-- **Dates** : dimanche/samedi, 7 dates, transitions de mois et d'année calculées par le moteur (testées).
+- **Dates** : cycle dimanche/samedi borné au 1er et au dernier jour de chaque mois (testé).
 - **Routines** : seules les routines prévues ce jour-là sont insérées (définies dans [[10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/REFERENCES/ROUTINE_LIBRARY|Routine Library]]).
 - **Contrôle** : `check` (CLI) ou *System Health* (Dashboard) détecte pages manquantes, liens cassés, dates incohérentes, semaines mal construites, propriétés manquantes, transactions mal formatées, plus de 3 objectifs, routines le mauvais jour.
 

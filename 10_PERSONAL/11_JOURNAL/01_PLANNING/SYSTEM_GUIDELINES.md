@@ -34,7 +34,7 @@ tags:
 ## 2. Hiérarchie Year > Month > Week > Day
 
 - 4 niveaux, pas de trimestre. Chaque niveau a 5 fichiers (DASHBOARD, PLAN, EISENHOWER, REVIEW, FINANCIAL_REVIEW) ; le jour a **une seule page**.
-- Semaine **dimanche → samedi**, rangée sous le mois et l'année de son dimanche.
+- Semaine **dimanche → samedi**, strictement bornée aux limites du mois (pas de jours du mois suivant ni du mois précédent dans un dossier de semaine).
 - Chaque page porte des liens vers sa période parente (propriétés `year_plan`, `month_plan`, `week_plan`) et une barre de navigation calculée (parent, précédent / suivant, fichiers de la période).
 - Détails : [[10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/CONFIG/NAMING_CONVENTIONS|NAMING_CONVENTIONS]].
 

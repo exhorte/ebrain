@@ -1,16 +1,16 @@
 ---
 type: weekly-eisenhower
 week_start: 2026-12-27
-week_end: 2027-01-02
+week_end: 2026-12-31
 month: 2026-12
 status: active
-week_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/WEEK_2026-12-27_TO_2027-01-02/WEEK_PLAN|Week 2026-12-27]]"
+week_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/WEEK_2026-12-27_TO_2026-12-31/WEEK_PLAN|Week 2026-12-27]]"
 tags:
   - planning/weekly
   - planning/eisenhower
 ---
 
-# Week Eisenhower — 2026-12-27 → 2027-01-02
+# Week Eisenhower — 2026-12-27 → 2026-12-31
 
 ```dataviewjs
 await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "nav" })

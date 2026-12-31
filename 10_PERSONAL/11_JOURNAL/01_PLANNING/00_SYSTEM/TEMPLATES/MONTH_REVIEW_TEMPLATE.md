@@ -16,7 +16,7 @@ await dv.view("{{root}}/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "nav" })
 ```
 
 > [!info] Revue mensuelle ([[{{root}}/00_SYSTEM/REFERENCES/REVIEW_FRAMEWORK|Review Framework]])
-> Indicateurs calculés depuis les pages quotidiennes dont la **date** tombe dans le mois (y compris celles rangées dans une semaine du mois précédent). S'appuyer sur les revues hebdomadaires pour la synthèse.
+> Indicateurs calculés depuis les pages quotidiennes dont la **date** tombe dans le mois. S'appuyer sur les revues hebdomadaires pour la synthèse.
 
 ## Monthly Objectives Review
 

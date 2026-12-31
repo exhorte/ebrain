@@ -57,14 +57,14 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 
 ## Monthly Distribution by Week
 
-> Une semaine appartient au mois de son **dimanche**.
+> Cycle dimanche → samedi, **strictement borné au mois** : la dernière semaine s'arrête au dernier jour du mois et la première semaine ne contient que les jours restants à partir du 1er.
 
 | Week | Dates | Focus / étapes |
 |---|---|---|
 | W1 | 2026-12-06 → 2026-12-12 |  |
 | W2 | 2026-12-13 → 2026-12-19 |  |
 | W3 | 2026-12-20 → 2026-12-26 |  |
-| W4 | 2026-12-27 → 2027-01-02 |  |
+| W4 | 2026-12-27 → 2026-12-31 |  |
 
 ## Deadlines & Events
 

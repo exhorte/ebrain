@@ -17,7 +17,7 @@ await dv.view("{{root}}/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "nav" })
 ```
 
 > [!info] Revue hebdomadaire ([[{{root}}/00_SYSTEM/REFERENCES/REVIEW_FRAMEWORK|Review Framework]])
-> À faire le samedi soir ou le dimanche. Les chiffres ci-dessous sont **calculés** depuis les 7 pages quotidiennes : ne rien recopier, écrire seulement la synthèse.
+> À faire le samedi soir ou en fin de mois. Les chiffres ci-dessous sont **calculés** depuis les pages quotidiennes de la semaine : ne rien recopier, écrire seulement la synthèse.
 
 ## Weekly Objectives Review
 

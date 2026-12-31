@@ -19,10 +19,10 @@ const { nodeAdapter } = require("../cli/pm.js");
 const REAL_ROOT = path.resolve(__dirname, "..", "..", "..");      // .../10_PERSONAL/11_JOURNAL/01_PLANNING
 const ROOT = "10_PERSONAL/11_JOURNAL/01_PLANNING";
 const EXTERNAL_TARGETS = [
-  "01_DASHBOARD/📈 Trading.md", "50_TRADING/53_STRATEGIES/STRATEGIES.md", "50_TRADING/56_RISK/Risk-Management.md",
-  ...["XAUUSD", "BTCUSD", "EURUSD", "GBPUSD", "GBPJPY"].map((p) => `50_TRADING/51_MARKETS/${p}/${p}.md`),
-  "10_PERSONAL/11_JOURNAL/16_ROUTINES/Morning/Morning-Routine.md", "10_PERSONAL/11_JOURNAL/16_ROUTINES/Evening/Evening-Routine.md",
+  "01_DASHBOARD/📈 Trading.md", "30_INCOME_SOURCE/TRADING/53_STRATEGIES/STRATEGIES.md", "30_INCOME_SOURCE/TRADING/56_RISK/Risk-Management.md",
+  ...["XAUUSD", "BTCUSD", "EURUSD", "GBPUSD", "GBPJPY"].map((p) => `30_INCOME_SOURCE/TRADING/51_MARKETS/${p}/${p}.md`),
   "10_PERSONAL/11_JOURNAL/16_ROUTINES/Weekly-Review/Weekly-Review-Checklist.md", "10_PERSONAL/11_JOURNAL/16_ROUTINES/Monthly-Review/Monthly-Review-Checklist.md",
+  "50_INBOX/To-Process/2026-12-06 Personal Management - rapport final.md",
   "00_SYSTEM/CONTEXT/NOW.md", "AGENTS.md",
 ];
 // Cibles hors système citées par la documentation (rapports d'agent dans 70_INBOX…) : ajoutées dynamiquement.
@@ -40,8 +40,12 @@ function externalLinkTargets() {
 function makeVault() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pm-test-"));
   const dst = path.join(dir, ...ROOT.split("/"));
-  const innerPlanning = path.join(REAL_ROOT, "01_PLANNING");   // données réelles de l'année en cours, régénérées par le test
-  fs.cpSync(REAL_ROOT, dst, { recursive: true, filter: (src) => src !== innerPlanning && !src.startsWith(`${innerPlanning}${path.sep}`) });
+  fs.cpSync(REAL_ROOT, dst, { recursive: true, filter: (src) => {
+    const rel = path.relative(REAL_ROOT, src);
+    if (!rel) return true;
+    const top = rel.split(path.sep)[0];
+    return !/^\d{4}$/.test(top) && top !== "01_PLANNING";
+  } });
   for (const t of [...EXTERNAL_TARGETS, ...externalLinkTargets()]) { const f = path.join(dir, ...t.split("/")); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, "# stub\n"); }
   // 10_PERSONAL/LIFE_VISION.md : ciblé par anchor depuis YEAR_TEMPLATE — stub avec les titres attendus.
   const lifeVision = path.join(dir, "10_PERSONAL", "LIFE_VISION.md");
@@ -61,18 +65,34 @@ function setTask(text, needle, newLine) {
 }
 
 // ------------------------------------------------------------------ logique de dates
-test("dates : semaine dimanche → samedi, transitions de mois, d'année et année bissextile", () => {
+test("dates : semaine dimanche → samedi bornée aux limites du mois (pas de débordement)", () => {
   assert.equal(pm.weekStart("2027-01-06"), "2027-01-03");
   assert.equal(pm.weekStart("2027-01-03"), "2027-01-03");          // dimanche
   assert.equal(pm.weekEnd("2027-01-03"), "2027-01-09");            // samedi
-  assert.equal(pm.weekStart("2026-01-01"), "2025-12-28");          // jeudi -> dimanche de l'année précédente
-  assert.equal(pm.weekStart("2028-03-01"), "2028-02-27");
-  assert.deepEqual(pm.weekDates("2028-02-29").slice(0, 4), ["2028-02-27", "2028-02-28", "2028-02-29", "2028-03-01"]);
+  // Dernière semaine de décembre 2026 : 5 jours (27 → 31), sans 1er-2 janvier 2027
+  assert.equal(pm.weekStart("2026-12-29"), "2026-12-27");
+  assert.equal(pm.weekEnd("2026-12-29"), "2026-12-31");
+  assert.deepEqual(pm.weekDates("2026-12-27"), ["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"]);
+  // Première semaine de janvier 2027 : 2 jours restants (1er → 2)
+  assert.equal(pm.weekStart("2027-01-01"), "2027-01-01");
+  assert.equal(pm.weekEnd("2027-01-01"), "2027-01-02");
+  assert.deepEqual(pm.weekDates("2027-01-01"), ["2027-01-01", "2027-01-02"]);
+  // Dernière semaine de janvier 2027 : 1 jour (dimanche 31) ; 1re de février : 6 jours (1er → 6)
+  assert.deepEqual(pm.weekDates("2027-01-31"), ["2027-01-31"]);
+  assert.deepEqual(pm.weekDates("2027-02-01"), ["2027-02-01", "2027-02-02", "2027-02-03", "2027-02-04", "2027-02-05", "2027-02-06"]);
+  // Année bissextile : février 2028 s'arrête au 29, mars reprend au 1er
+  assert.deepEqual(pm.weekDates("2028-02-29"), ["2028-02-27", "2028-02-28", "2028-02-29"]);
+  assert.deepEqual(pm.weekDates("2028-03-01"), ["2028-03-01", "2028-03-02", "2028-03-03", "2028-03-04"]);
+  // Navigation précédent / suivant entre semaines bornées
+  assert.equal(pm.previousKey("week", "2027-01-03"), "2027-01-01");
+  assert.equal(pm.previousKey("week", "2027-01-01"), "2026-12-27");
   assert.equal(pm.dayName("2026-12-06"), "Sunday");
   const P = pm.makePaths({ root: ROOT });
-  assert.equal(P.weekDir("2026-01-01"), `${ROOT}/01_PLANNING/2025/12_DECEMBER/WEEK_2025-12-28_TO_2026-01-03`);
-  assert.equal(P.dayFile("2026-01-01"), `${ROOT}/01_PLANNING/2025/12_DECEMBER/WEEK_2025-12-28_TO_2026-01-03/2026-01-01_THURSDAY.md`);
-  assert.deepEqual(pm.sundaysOfMonth(2026, 12), ["2026-12-06", "2026-12-13", "2026-12-20", "2026-12-27"]);
+  assert.equal(P.weekDir("2026-01-01"), `${ROOT}/01_PLANNING/2026/01_JANUARY/WEEK_2026-01-01_TO_2026-01-03`);
+  assert.equal(P.dayFile("2026-01-01"), `${ROOT}/01_PLANNING/2026/01_JANUARY/WEEK_2026-01-01_TO_2026-01-03/2026-01-01_THURSDAY.md`);
+  assert.deepEqual(pm.weeksOfMonth(2026, 12), ["2026-12-01", "2026-12-06", "2026-12-13", "2026-12-20", "2026-12-27"]);
+  assert.deepEqual(pm.weeksOfMonth(2027, 1), ["2027-01-01", "2027-01-03", "2027-01-10", "2027-01-17", "2027-01-24", "2027-01-31"]);
+  assert.deepEqual(pm.weeksOfMonth(2026, 11), ["2026-11-01", "2026-11-08", "2026-11-15", "2026-11-22", "2026-11-29"]);
   assert.deepEqual(pm.periodRange("month", "2028-02"), { start: "2028-02-01", end: "2028-02-29" });
   assert.equal(pm.previousKey("month", "2027-01"), "2026-12");
   assert.throws(() => pm.parseISO("2026-02-30"));
@@ -172,7 +192,7 @@ test("T7 : détection d'une page manquante et des incohérences", async () => {
 
     const issues = await pm.check(v.adapter, v.cfg, { vaultFiles: v.adapter.listAll() });
     const codes = new Set(errorsOf(issues).map((i) => i.code));
-    for (const c of ["missing-day", "routine-wrong-day", "too-many-objectives", "date-mismatch", "week-not-sunday", "missing-property", "broken-link"])
+    for (const c of ["missing-day", "routine-wrong-day", "too-many-objectives", "date-mismatch", "week-bad-start", "missing-property", "broken-link"])
       assert.ok(codes.has(c), `code ${c} non détecté — ${[...codes].join(", ")}`);
     assert.ok(errorsOf(issues, "missing-day").some((i) => i.path.endsWith("2027-01-07_THURSDAY.md")));
   } finally { v.cleanup(); }

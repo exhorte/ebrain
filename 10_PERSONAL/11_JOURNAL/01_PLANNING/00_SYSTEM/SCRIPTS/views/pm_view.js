@@ -81,7 +81,7 @@ async function wNav() {
   if (ws) crumbs.push(lk(`${P.weekDir(ws)}/WEEK_DASHBOARD`, `Week ${ws}`));
   if (d) crumbs.push(`**${pm.dayName(d)} ${d}**`);
   const prevKey = pm.previousKey(scope, key);
-  const nextKey = scope === "day" ? pm.addDays(key, 1) : scope === "week" ? pm.addDays(key, 7)
+  const nextKey = scope === "day" ? pm.addDays(key, 1) : scope === "week" ? pm.addDays(pm.weekEnd(key), 1)
     : scope === "month" ? (Number(key.slice(5, 7)) === 12 ? `${Number(key.slice(0, 4)) + 1}-01` : `${key.slice(0, 4)}-${String(Number(key.slice(5, 7)) + 1).padStart(2, "0")}`)
     : String(Number(key) + 1);
   const kind = scope === "day" ? null : (currentPath || "").split("/").pop().replace(/\.md$/, "").replace(/^(YEAR|MONTH|WEEK)_/, "");
@@ -224,8 +224,8 @@ async function wChildren() {
     dv.table(["Month", "Dashboard"], rows);
   } else if (scope === "month") {
     const y = Number(key.slice(0, 4)); const m = Number(key.slice(5, 7));
-    for (const ws of pm.sundaysOfMonth(y, m)) { const p = `${P.weekDir(ws)}/WEEK_DASHBOARD.md`; rows.push([`${ws} → ${pm.addDays(ws, 6)}`, (await exists(p)) ? lk(p, "Dashboard") : "_non générée_"]); }
-    dv.table(["Week (dimanche → samedi)", "Dashboard"], rows);
+    for (const ws of pm.weeksOfMonth(y, m)) { const p = `${P.weekDir(ws)}/WEEK_DASHBOARD.md`; rows.push([`${ws} → ${pm.weekEnd(ws)}`, (await exists(p)) ? lk(p, "Dashboard") : "_non générée_"]); }
+    dv.table(["Week", "Dashboard"], rows);
   } else if (scope === "week") {
     for (const d of pm.weekDates(key)) { const p = P.dayFile(d); rows.push([`${pm.dayName(d)} ${d}`, (await exists(p)) ? lk(p, "Note") : "⚠️ manquante"]); }
     dv.table(["Day", "Note"], rows);
@@ -263,7 +263,7 @@ async function wHome() {
   dv.table(["Niveau", "Période", "Page"], [
     ["Year", String(y), (await exists(yP)) ? lk(yP, "Year Dashboard") : missing],
     ["Month", mk, (await exists(mP)) ? lk(mP, "Month Dashboard") : missing],
-    ["Week", `${ws} → ${pm.addDays(ws, 6)}`, (await exists(wP)) ? lk(wP, "Week Dashboard") : missing],
+    ["Week", `${ws} → ${pm.weekEnd(ws)}`, (await exists(wP)) ? lk(wP, "Week Dashboard") : missing],
     ["Day", `${pm.dayName(d)} ${d}`, (await exists(dP)) ? lk(dP, "Today's Note") : missing],
   ]);
 

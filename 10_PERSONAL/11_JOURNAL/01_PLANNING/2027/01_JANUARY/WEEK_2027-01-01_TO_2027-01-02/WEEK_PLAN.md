@@ -1,7 +1,7 @@
 ---
 type: weekly-plan
-week_start: 2027-01-31
-week_end: 2027-02-06
+week_start: 2027-01-01
+week_end: 2027-01-02
 month: 2027-01
 year: 2027
 status: planned
@@ -10,7 +10,7 @@ tags:
   - planning/weekly
 ---
 
-# Week Plan — 2027-01-31 → 2027-02-06
+# Week Plan — 2027-01-01 → 2027-01-02
 
 ```dataviewjs
 await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "nav" })
@@ -25,9 +25,9 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 > [!tip] Maximum 3 objectifs
 > Écrire l'objectif juste après `- [ ]`. `parent_obj` = ID d'un objectif mensuel (`OBJ-2027-01-M1`…). `obj_status` : Not Started · In Progress · Achieved · Partially Achieved · Not Achieved · Dropped.
 
-- [ ]  [obj_id:: OBJ-2027-01-31-W1] [parent_obj:: ] [obj_status:: Not Started] [due:: ]
-- [ ]  [obj_id:: OBJ-2027-01-31-W2] [parent_obj:: ] [obj_status:: Not Started] [due:: ]
-- [ ]  [obj_id:: OBJ-2027-01-31-W3] [parent_obj:: ] [obj_status:: Not Started] [due:: ]
+- [ ]  [obj_id:: OBJ-2027-01-01-W1] [parent_obj:: ] [obj_status:: Not Started] [due:: ]
+- [ ]  [obj_id:: OBJ-2027-01-01-W2] [parent_obj:: ] [obj_status:: Not Started] [due:: ]
+- [ ]  [obj_id:: OBJ-2027-01-01-W3] [parent_obj:: ] [obj_status:: Not Started] [due:: ]
 
 ## Top 3 Priorities
 
@@ -51,13 +51,8 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 
 | Day | Tasks | Notes |
 |---|---|---|
-| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-01-31_SUNDAY\|Sunday 01-31]] |  |  |
-| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-01_MONDAY\|Monday 02-01]] |  |  |
-| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-02_TUESDAY\|Tuesday 02-02]] |  |  |
-| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-03_WEDNESDAY\|Wednesday 02-03]] |  |  |
-| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-04_THURSDAY\|Thursday 02-04]] |  |  |
-| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-05_FRIDAY\|Friday 02-05]] |  |  |
-| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-06_SATURDAY\|Saturday 02-06]] |  |  |
+| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-01_TO_2027-01-02/2027-01-01_FRIDAY\|Friday 01-01]] |  |  |
+| [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-01_TO_2027-01-02/2027-01-02_SATURDAY\|Saturday 01-02]] |  |  |
 
 ## Market Review & Preparation
 
@@ -109,10 +104,5 @@ _Modèle de note non configuré : renseigner `trading.weekly_review_note_pattern
 
 ## Days of the Week
 
-- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-01-31_SUNDAY|Sunday 2027-01-31]]
-- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-01_MONDAY|Monday 2027-02-01]]
-- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-02_TUESDAY|Tuesday 2027-02-02]]
-- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-03_WEDNESDAY|Wednesday 2027-02-03]]
-- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-04_THURSDAY|Thursday 2027-02-04]]
-- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-05_FRIDAY|Friday 2027-02-05]]
-- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/2027-02-06_SATURDAY|Saturday 2027-02-06]]
+- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-01_TO_2027-01-02/2027-01-01_FRIDAY|Friday 2027-01-01]]
+- [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-01_TO_2027-01-02/2027-01-02_SATURDAY|Saturday 2027-01-02]]

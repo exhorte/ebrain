@@ -36,7 +36,7 @@ await dv.view("{{root}}/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "objectives"
 await dv.view("{{root}}/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "priorities", quadrants: ["Q1", "Q2", "Q3"] })
 ```
 
-## Seven Daily Notes
+## Daily Notes
 
 ```dataviewjs
 await dv.view("{{root}}/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "children" })

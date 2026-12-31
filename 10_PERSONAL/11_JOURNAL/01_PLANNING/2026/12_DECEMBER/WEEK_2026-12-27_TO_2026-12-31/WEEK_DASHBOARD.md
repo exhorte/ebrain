@@ -1,16 +1,16 @@
 ---
 type: weekly-dashboard
-week_start: 2027-01-31
-week_end: 2027-02-06
-month: 2027-01
+week_start: 2026-12-27
+week_end: 2026-12-31
+month: 2026-12
 status: active
-week_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/WEEK_PLAN|Week 2027-01-31]]"
+week_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/WEEK_2026-12-27_TO_2026-12-31/WEEK_PLAN|Week 2026-12-27]]"
 tags:
   - planning/weekly
   - planning/dashboard
 ---
 
-# Week Dashboard — 2027-01-31 → 2027-02-06
+# Week Dashboard — 2026-12-27 → 2026-12-31
 
 ```dataviewjs
 await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "nav" })
@@ -18,7 +18,7 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 
 ## Weekly Focus
 
-![[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/WEEK_PLAN#Weekly Focus]]
+![[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/WEEK_2026-12-27_TO_2026-12-31/WEEK_PLAN#Weekly Focus]]
 
 ## Three Objectives
 
@@ -28,7 +28,7 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 
 ## Top 3
 
-![[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/WEEK_PLAN#Top 3 Priorities]]
+![[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/WEEK_2026-12-27_TO_2026-12-31/WEEK_PLAN#Top 3 Priorities]]
 
 ## Eisenhower Priorities
 
@@ -36,7 +36,7 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "priorities", quadrants: ["Q1", "Q2", "Q3"] })
 ```
 
-## Seven Daily Notes
+## Daily Notes
 
 ```dataviewjs
 await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "children" })
@@ -54,4 +54,4 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 
 ## Weekly Review
 
-[[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/WEEK_REVIEW|Week Review]] · [[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/WEEK_EISENHOWER|Week Eisenhower]]
+[[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/WEEK_2026-12-27_TO_2026-12-31/WEEK_REVIEW|Week Review]] · [[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/WEEK_2026-12-27_TO_2026-12-31/WEEK_EISENHOWER|Week Eisenhower]]

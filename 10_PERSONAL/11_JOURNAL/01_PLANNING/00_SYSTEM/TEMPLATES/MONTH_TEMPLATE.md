@@ -57,7 +57,7 @@ await dv.view("{{root}}/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "objectives"
 
 ## Monthly Distribution by Week
 
-> Une semaine appartient au mois de son **dimanche**.
+> Cycle dimanche → samedi, **strictement borné au mois** : la dernière semaine s'arrête au dernier jour du mois et la première semaine ne contient que les jours restants à partir du 1er.
 
 | Week | Dates | Focus / étapes |
 |---|---|---|

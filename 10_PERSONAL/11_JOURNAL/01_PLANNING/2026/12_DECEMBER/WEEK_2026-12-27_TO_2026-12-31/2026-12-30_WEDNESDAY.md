@@ -1,16 +1,16 @@
 ---
 type: daily-plan
-date: 2027-02-04
-day: Thursday
-week_start: 2027-01-31
+date: 2026-12-30
+day: Wednesday
+week_start: 2026-12-27
 status: planned
-week_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/01_JANUARY/WEEK_2027-01-31_TO_2027-02-06/WEEK_PLAN|Week 2027-01-31]]"
-month_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2027/02_FEBRUARY/MONTH_PLAN|February 2027]]"
+week_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/WEEK_2026-12-27_TO_2026-12-31/WEEK_PLAN|Week 2026-12-27]]"
+month_plan: "[[10_PERSONAL/11_JOURNAL/01_PLANNING/2026/12_DECEMBER/MONTH_PLAN|December 2026]]"
 tags:
   - planning/daily
 ---
 
-# Thursday 2027-02-04
+# Wednesday 2026-12-30
 
 ```dataviewjs
 await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_view", { widget: "nav" })
@@ -19,11 +19,11 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 ## Main Objectives
 
 > [!tip] Les 3 objectifs les plus importants de la journée
-> Écrire l'objectif juste après `- [ ]`. `parent_obj` = ID de l'objectif hebdomadaire servi (ex. `OBJ-2027-01-31-W1`).
+> Écrire l'objectif juste après `- [ ]`. `parent_obj` = ID de l'objectif hebdomadaire servi (ex. `OBJ-2026-12-27-W1`).
 
-- [ ]  [obj_id:: OBJ-2027-02-04-D1] [parent_obj:: ]
-- [ ]  [obj_id:: OBJ-2027-02-04-D2] [parent_obj:: ]
-- [ ]  [obj_id:: OBJ-2027-02-04-D3] [parent_obj:: ]
+- [ ]  [obj_id:: OBJ-2026-12-30-D1] [parent_obj:: ] recuperer les analyse a l'hopital
+- [ ]  [obj_id:: OBJ-2026-12-30-D2] [parent_obj:: ]
+- [ ]  [obj_id:: OBJ-2026-12-30-D3] [parent_obj:: ]
 
 ## Morning Routine
 
@@ -35,7 +35,22 @@ await dv.view("10_PERSONAL/11_JOURNAL/01_PLANNING/00_SYSTEM/SCRIPTS/views/pm_vie
 
 ## Daily Tasks
 
-- [ ] 
+- [ ]  Recherche sur ESMT
+- [ ] Rédiger ma lettre pour ISI
+- [ ] Préparation de mon dossier pour ESMT
+- [ ] 2h de travail sur le projet oralec
+- [ ] 2h sur IA Agent cours freeCodeCamp
+- [ ] 2h cours Data Science
+- [ ] 2h de lecture e-book
+- [ ] 30 minutes phrases anglais indispensables
+- [ ] 30 minutes Duolingo
+- [ ] Manger le reste de l'œuf
+- [ ] Prendre les médicaments
+- [ ] Recherche d'emplois
+- [ ] Lecture de La Clé de la maîtrise
+- [ ] Download vidéo porte esprit
+- [ ] Trouver ou améliorer idée de post LinkedIn
+- [ ] Planifier la journée de demain
 
 ## Night Routine
 

@@ -66,7 +66,7 @@ tags:
 | `planning_dir` | *(vide)* | Sous-dossier des périodes Year > Month > Week > Day sous `root`, s'il y en a un. Vide = les périodes (`2026/`, `2027/`...) sont directement sous `root`. |
 | `templates_dir` | `00_SYSTEM/TEMPLATES` | Templates rendus par le moteur (variables `{{...}}`). |
 | `currency` | `XOF` | Devise unique des montants. |
-| `week_start` / `week_end` | Sunday / Saturday | **Règle fondamentale** : semaine dimanche → samedi. Information documentaire : le moteur applique toujours dimanche-samedi. |
+| `week_start` / `week_end` | Sunday / Saturday | **Règle fondamentale** : cycle dimanche → samedi, **strictement borné au mois** (aucune semaine ne déborde sur le mois suivant ; la première semaine d'un mois peut débuter le 1er en cours de semaine). |
 | `max_objectives` | 3 | Limite d'objectifs principaux par période (contrôlée par `check`). |
 | `deadline_horizon_days` | 14 | Horizon des « échéances proches » du dashboard général. |
 | `followed_pairs` | 5 paires | Paires affichées dans la Market Analysis quotidienne et les niveaux hebdomadaires. |
